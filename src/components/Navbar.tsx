@@ -1,0 +1,106 @@
+'use client';
+
+import { useState } from 'react';
+import Link from 'next/link';
+import { usePathname } from 'next/navigation';
+import { useStore } from '../context/StoreContext';
+
+const NAV_LINKS = [
+  { to: '/', label: 'Home' },
+  { to: '/shop', label: 'Shop' },
+  { to: '/about', label: 'About Us' },
+  { to: '/contact', label: 'Contact' },
+] as const;
+
+export function Navbar() {
+  const pathname = usePathname();
+  const { cartCount, setIsCartOpen } = useStore();
+  const [mobileOpen, setMobileOpen] = useState(false);
+
+  return (
+    <header className="sticky top-0 z-40 bg-white/95 backdrop-blur-sm border-b border-[#E5E5E5]">
+      <div className="max-w-[1200px] mx-auto px-6 h-16 flex items-center justify-between gap-8">
+        {/* Zone 1: Brand Wordmark */}
+        <Link
+          href="/"
+          onClick={() => setMobileOpen(false)}
+          className="font-display text-xl font-bold tracking-tight text-[#D4381E] whitespace-nowrap shrink-0"
+        >
+          TruePastureBeefs
+        </Link>
+
+        {/* Zone 2: Primary Navigation Links */}
+        <nav
+          aria-label="Primary navigation"
+          className="hidden md:flex items-center gap-7 text-sm font-medium"
+        >
+          {NAV_LINKS.map((link) => {
+            const active = pathname === link.to;
+            return (
+              <Link
+                key={link.to}
+                href={link.to}
+                className={`py-1 whitespace-nowrap shrink-0 transition-colors border-b-2 ${
+                  active
+                    ? 'text-[#0A0A0A] border-[#D4381E]'
+                    : 'text-[#52525B] border-transparent hover:text-[#0A0A0A]'
+                }`}
+              >
+                {link.label}
+              </Link>
+            );
+          })}
+        </nav>
+
+        {/* Zone 3: Single Primary Action */}
+        <div className="flex items-center gap-3 shrink-0">
+          <button
+            type="button"
+            onClick={() => setIsCartOpen(true)}
+            className={`px-5 py-2 text-xs font-semibold rounded-full whitespace-nowrap shrink-0 tabular-nums ${
+              cartCount > 0
+                ? 'bg-[#D4381E] text-white hover:bg-[#B82E17]'
+                : 'bg-[#0A0A0A] text-white hover:bg-[#262626]'
+            }`}
+          >
+            {cartCount > 0 ? `Bag (${cartCount})` : 'Bag'}
+          </button>
+
+          <button
+            type="button"
+            onClick={() => setMobileOpen((prev) => !prev)}
+            aria-expanded={mobileOpen}
+            aria-label={mobileOpen ? 'Close menu' : 'Open menu'}
+            className="md:hidden px-4 py-2 text-xs font-semibold bg-[#F4F4F5] text-[#0A0A0A] hover:bg-[#E4E4E7] rounded-full whitespace-nowrap shrink-0"
+          >
+            {mobileOpen ? 'Close' : 'Menu'}
+          </button>
+        </div>
+      </div>
+
+      {/* Mobile Nav Drawer */}
+      {mobileOpen && (
+        <nav
+          aria-label="Mobile navigation"
+          className="md:hidden border-t border-[#E5E5E5] bg-white px-6 py-4 flex flex-col gap-3"
+        >
+          {NAV_LINKS.map((link) => {
+            const active = pathname === link.to;
+            return (
+              <Link
+                key={link.to}
+                href={link.to}
+                onClick={() => setMobileOpen(false)}
+                className={`py-2 text-sm font-medium ${
+                  active ? 'text-[#D4381E] font-semibold' : 'text-[#0A0A0A]'
+                }`}
+              >
+                {link.label}
+              </Link>
+            );
+          })}
+        </nav>
+      )}
+    </header>
+  );
+}

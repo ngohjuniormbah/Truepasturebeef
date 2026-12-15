@@ -1,0 +1,10 @@
+import { NextResponse } from 'next/server';
+
+export const dynamic = 'force-dynamic';
+
+export async function GET() {
+  return NextResponse.json(
+    { configured: Boolean(process.env.SUPABASE_URL && process.env.SUPABASE_SECRET_KEY) },
+    { headers: { 'Cache-Control': 'no-store' } }
+  );
+}
