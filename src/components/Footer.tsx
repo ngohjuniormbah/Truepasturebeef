@@ -1,3 +1,4 @@
+import Image from 'next/image';
 import Link from 'next/link';
 
 export function Footer() {
@@ -9,9 +10,16 @@ export function Footer() {
         <div className="max-w-sm">
           <Link
             href="/"
-            className="font-display text-xl font-bold tracking-tight text-[#D4381E] inline-block mb-2"
+            aria-label="TruePastureBeefs home"
+            className="mb-2 inline-flex items-center"
           >
-            TruePastureBeefs
+            <Image
+              src="/truepasturebeefs-logo-light.svg"
+              alt="TruePastureBeefs"
+              width={560}
+              height={120}
+              className="h-auto w-[220px]"
+            />
           </Link>
           <p className="text-sm text-[#D4D4D8] leading-relaxed">
             100% grass-fed American beef, dry-aged steaks, and pasture-raised chicken shipped cold across the USA.

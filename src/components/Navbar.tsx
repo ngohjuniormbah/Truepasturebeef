@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import Image from 'next/image';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useStore } from '../context/StoreContext';
@@ -20,13 +21,21 @@ export function Navbar() {
   return (
     <header className="sticky top-0 z-40 bg-white/95 backdrop-blur-sm border-b border-[#E5E5E5]">
       <div className="max-w-[1200px] mx-auto px-6 h-16 flex items-center justify-between gap-8">
-        {/* Zone 1: Brand Wordmark */}
+        {/* Brand mark and wordmark */}
         <Link
           href="/"
           onClick={() => setMobileOpen(false)}
-          className="font-display text-xl font-bold tracking-tight text-[#D4381E] whitespace-nowrap shrink-0"
+          aria-label="TruePastureBeefs home"
+          className="inline-flex shrink-0 items-center"
         >
-          TruePastureBeefs
+          <Image
+            src="/truepasturebeefs-logo.svg"
+            alt="TruePastureBeefs"
+            width={560}
+            height={120}
+            priority
+            className="h-auto w-[150px] sm:w-[170px] lg:w-[185px]"
+          />
         </Link>
 
         {/* Zone 2: Primary Navigation Links */}
