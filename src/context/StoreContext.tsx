@@ -44,9 +44,27 @@ function isCartItemList(value: unknown): value is CartItem[] {
 }
 
 export function StoreProvider({ children }: { children: ReactNode }) {
+  const [products, setProducts] = useState<Product[]>(SEED_PRODUCTS);
+  const [reviews, setReviews] = useState<Review[]>(SEED_REVIEWS);
+  const [catalogLoading, setCatalogLoading] = useState(true);
   const [cart, setCart] = useState<CartItem[]>([]);
   const [cartHydrated, setCartHydrated] = useState(false);
   const [isCartOpen, setIsCartOpen] = useState(false);
+
+  useEffect(() => {
+    let active = true;
+    void Promise.all([
+      fetch('/api/catalog', { cache: 'no-store' }).then((response) => response.ok ? response.json() : null),
+      fetch('/api/reviews', { cache: 'no-store' }).then((response) => response.ok ? response.json() : null),
+    ]).then(([catalogData, reviewData]) => {
+      if (!active) return;
+      if (Array.isArray(catalogData)) setProducts(catalogData as Product[]);
+      if (Array.isArray(reviewData)) setReviews(reviewData as Review[]);
+    }).catch(() => undefined).finally(() => {
+      if (active) setCatalogLoading(false);
+    });
+    return () => { active = false; };
+  }, []);
 
   useEffect(() => {
     try {
@@ -69,6 +87,15 @@ export function StoreProvider({ children }: { children: ReactNode }) {
       setCartHydrated(true);
     }
   }, []);
+
+  useEffect(() => {
+    if (!cartHydrated) return;
+    const currentProducts = new Map(products.map((product) => [product.id, product]));
+    setCart((previous) => previous.flatMap(({ product, quantity }) => {
+      const currentProduct = currentProducts.get(product.id);
+      return currentProduct && currentProduct.inStock ? [{ product: currentProduct, quantity }] : [];
+    }));
+  }, [products, cartHydrated]);
 
   useEffect(() => {
     if (cartHydrated) {
@@ -124,9 +151,9 @@ export function StoreProvider({ children }: { children: ReactNode }) {
   return (
     <StoreContext.Provider
       value={{
-        products: SEED_PRODUCTS,
-        catalogLoading: false,
-        reviews: SEED_REVIEWS,
+        products,
+        catalogLoading,
+        reviews,
         cart,
         cartCount,
         subtotalCents,

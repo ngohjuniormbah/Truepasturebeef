@@ -1,8 +1,6 @@
 import type { Metadata, Viewport } from 'next';
 import type { ReactNode } from 'react';
-import { CartDrawer } from '../components/CartDrawer';
-import { Footer } from '../components/Footer';
-import { Navbar } from '../components/Navbar';
+import { SiteShell } from '../components/SiteShell';
 import { Providers } from './providers';
 import './globals.css';
 
@@ -53,10 +51,7 @@ export default function RootLayout({ children }: Readonly<{ children: ReactNode 
           Skip to content
         </a>
         <Providers>
-          <Navbar />
-          <main id="main-content">{children}</main>
-          <Footer />
-          <CartDrawer />
+          <SiteShell>{children}</SiteShell>
         </Providers>
       </body>
     </html>

@@ -35,12 +35,71 @@ create table if not exists public.inquiries (
 create index if not exists inquiries_created_at_idx on public.inquiries (created_at desc);
 create index if not exists inquiries_status_idx on public.inquiries (status);
 
+create table if not exists public.products (
+  id text primary key default gen_random_uuid()::text,
+  slug text not null unique,
+  name text not null,
+  category text not null check (category in ('Steaks', 'Ground & Burgers', 'Roasts & Brisket', 'Pasture Boxes', 'Pasture Chicken')),
+  cut_type text not null,
+  weight_oz numeric(8, 2) not null check (weight_oz > 0),
+  weight_label text not null,
+  price_cents integer not null check (price_cents >= 0),
+  stock integer not null default 0 check (stock >= 0),
+  aging_days integer not null default 0 check (aging_days >= 0),
+  ranch_origin text not null,
+  short_description text not null,
+  description text not null,
+  cooking_guide text not null,
+  image_url text not null,
+  featured boolean not null default false,
+  in_stock boolean not null default true,
+  created_at timestamptz not null default now(),
+  updated_at timestamptz not null default now()
+);
+
+create index if not exists products_category_idx on public.products (category);
+create index if not exists products_featured_idx on public.products (featured) where featured = true;
+
+create table if not exists public.reviews (
+  id text primary key,
+  author text not null,
+  rating smallint not null check (rating between 1 and 5),
+  quote text not null,
+  status text not null default 'draft' check (status in ('draft', 'published')),
+  created_at timestamptz not null default now(),
+  updated_at timestamptz not null default now()
+);
+
+create index if not exists reviews_status_idx on public.reviews (status, created_at desc);
+
+create table if not exists public.admin_users (
+  user_id uuid primary key references auth.users(id) on delete cascade,
+  created_at timestamptz not null default now()
+);
+
+create table if not exists public.store_settings (
+  key text primary key,
+  value text not null,
+  updated_at timestamptz not null default now()
+);
+
 alter table public.orders enable row level security;
 alter table public.inquiries enable row level security;
-revoke all on table public.orders from anon, authenticated;
-revoke all on table public.inquiries from anon, authenticated;
-grant insert, select, update, delete on table public.orders to service_role;
-grant insert, select, update, delete on table public.inquiries to service_role;
+alter table public.products enable row level security;
+alter table public.reviews enable row level security;
+alter table public.admin_users enable row level security;
+alter table public.store_settings enable row level security;
+revoke all on table public.orders, public.inquiries, public.products, public.reviews, public.admin_users, public.store_settings from public, anon, authenticated;
+grant insert, select, update, delete on table public.orders, public.inquiries, public.products, public.reviews, public.admin_users, public.store_settings to service_role;
+
+-- Public product photos are readable by visitors; uploads only happen through
+-- authenticated server routes that first check admin_users.
+insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_types)
+values ('product-images', 'product-images', true, 5242880, array['image/jpeg', 'image/png', 'image/webp'])
+on conflict (id) do update set
+  public = excluded.public,
+  file_size_limit = excluded.file_size_limit,
+  allowed_mime_types = excluded.allowed_mime_types;
 
 create schema if not exists private;
 revoke all on schema private from public, anon, authenticated;

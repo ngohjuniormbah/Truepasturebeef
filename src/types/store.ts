@@ -109,10 +109,12 @@ export interface Review {
   author: string;
   rating: number;
   quote: string;
+  status?: 'draft' | 'published';
 }
 
 export interface ReviewInput {
   author: string;
   rating: number;
   quote: string;
+  status?: 'draft' | 'published';
 }

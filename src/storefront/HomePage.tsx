@@ -4,6 +4,7 @@ import { useMemo, useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { ContactForm } from '../components/ContactForm';
+import { GallerySection } from '../components/GallerySection';
 import { ProductCard } from '../components/ProductCard';
 import { ProductDetailModal } from '../components/ProductDetailModal';
 import { SeoHead } from '../components/SeoHead';
@@ -303,7 +304,9 @@ export function HomePage() {
         </section>
       )}
 
-      {/* Section 6: Home Contact Section */}
+      <GallerySection />
+
+      {/* Section 7: Home Contact Section */}
       <section className="py-16 lg:py-20 border-t border-[#E5E5E5] bg-white">
         <div className="max-w-[1200px] mx-auto px-6 grid grid-cols-1 lg:grid-cols-12 gap-12">
           <div className="lg:col-span-5 space-y-6">

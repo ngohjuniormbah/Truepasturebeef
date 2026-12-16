@@ -1,7 +1,7 @@
 import { NextResponse } from 'next/server';
 import { randomUUID } from 'node:crypto';
 import { z } from 'zod';
-import { SEED_PRODUCTS } from '../../../data/seedProducts';
+import { loadCatalog } from '../../../lib/catalog-data';
 import { allowRequest } from '../../../lib/rate-limit';
 import { getSupabaseAdmin } from '../../../lib/supabase-server';
 
@@ -59,7 +59,7 @@ export async function POST(request: Request) {
       return NextResponse.json({ error: 'Too many order attempts. Please wait and try again.' }, { status: 429 });
     }
 
-    const productById = new Map(SEED_PRODUCTS.map((product) => [product.id, product]));
+    const productById = new Map((await loadCatalog(supabase)).map((product) => [product.id, product]));
     const quantityByProductId = new Map<string, number>();
     for (const { productId, quantity } of parsed.data.items) {
       quantityByProductId.set(productId, (quantityByProductId.get(productId) || 0) + quantity);
