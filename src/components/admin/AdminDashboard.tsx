@@ -265,132 +265,114 @@ export function AdminDashboard() {
   }
 
   return (
-    <div className="min-h-screen bg-[#F3F3F3] text-[#161616] lg:flex">
-      <aside className="z-20 flex w-full shrink-0 flex-col bg-[#101010] text-white lg:sticky lg:top-0 lg:h-screen lg:w-[232px]">
-        <div className="flex items-center justify-between px-5 py-5 lg:px-6">
-          <div>
-            <p className="text-[10px] font-bold uppercase tracking-[0.22em] text-[#F0846F]">TruePastureBeefs</p>
-            <p className="mt-1 text-sm font-semibold text-white/90">Store admin</p>
-          </div>
-          <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#D4381E] text-sm font-bold text-white">TP</span>
+    <div className="min-h-screen bg-white text-[#171717] lg:flex">
+      <aside className="z-20 flex w-full shrink-0 flex-col border-b border-[#EAEAEA] bg-white lg:sticky lg:top-0 lg:h-screen lg:w-[220px] lg:border-b-0 lg:border-r">
+        <div className="px-5 py-5 lg:px-6">
+          <p className="text-sm font-bold tracking-tight text-[#171717]">TruePasture<span className="text-[#D4381E]">Beefs</span></p>
+          <p className="mt-1 text-xs text-[#858585]">Store admin</p>
         </div>
-        <nav aria-label="Admin sections" className="flex gap-1 overflow-x-auto px-3 pb-3 lg:flex-col lg:px-4 lg:pt-8">
-          <p className="hidden px-3 pb-2 text-[10px] font-bold uppercase tracking-[0.2em] text-white/40 lg:block">Workspace</p>
+        <nav aria-label="Admin sections" className="flex gap-1 overflow-x-auto px-3 pb-3 lg:flex-col lg:px-3 lg:pt-7">
+          <p className="hidden px-3 pb-2 text-[10px] font-semibold uppercase tracking-[0.14em] text-[#999] lg:block">Menu</p>
           {nav.map((item) => (
-            <button key={item.id} type="button" onClick={() => { setSection(item.id); setMessage(''); }} className={`flex shrink-0 items-center gap-3 rounded-lg border-l-[3px] px-3 py-2.5 text-left text-sm font-medium transition-colors lg:w-full ${section === item.id ? 'border-[#D4381E] bg-white text-[#D4381E]' : 'border-transparent text-white/75 hover:bg-white/10 hover:text-white'}`}>
-              <span aria-hidden="true" className="flex h-6 w-6 items-center justify-center text-base">{item.mark}</span>{item.label}
-              {item.id === 'orders' && pendingOrders > 0 && <span className={`ml-auto rounded-full px-2 py-0.5 text-[10px] font-bold ${section === item.id ? 'bg-[#D4381E] text-white' : 'bg-white/15 text-white'}`}>{pendingOrders}</span>}
+            <button key={item.id} type="button" onClick={() => { setSection(item.id); setMessage(''); }} className={`flex shrink-0 items-center gap-3 rounded-md px-3 py-2.5 text-left text-sm font-medium transition-colors lg:w-full ${section === item.id ? 'bg-[#FCEFEB] text-[#C8341D]' : 'text-[#555] hover:bg-[#F6F6F6] hover:text-[#171717]'}`}>
+              <span aria-hidden="true" className="flex h-5 w-5 items-center justify-center text-sm opacity-75">{item.mark}</span>{item.label}
+              {item.id === 'orders' && pendingOrders > 0 && <span className="ml-auto rounded-full bg-[#F1F1F1] px-2 py-0.5 text-[10px] font-semibold text-[#555]">{pendingOrders}</span>}
             </button>
           ))}
         </nav>
-        <div className="mt-auto hidden border-t border-white/10 p-4 lg:block">
-          <Link href="/" className="mb-3 flex items-center gap-2 rounded-xl px-3 py-2 text-sm text-white/70 hover:bg-white/10 hover:text-white"><span aria-hidden="true">↗</span> View storefront</Link>
-          <div className="flex items-center gap-3 rounded-lg bg-white/[0.06] p-3">
-            <span className="flex h-9 w-9 items-center justify-center rounded-full bg-[#D4381E] text-xs font-bold text-white">{accountEmail.slice(0, 1).toUpperCase()}</span>
-            <div className="min-w-0 flex-1"><p className="truncate text-xs font-semibold">{accountEmail}</p><p className="mt-0.5 text-[10px] text-white/50">Administrator</p></div>
-            <button type="button" onClick={signOut} aria-label="Sign out" title="Sign out" className="rounded-lg bg-transparent px-2 py-1 text-lg text-white/60 hover:bg-white/10 hover:text-white">↪</button>
+        <div className="mt-auto hidden border-t border-[#EAEAEA] p-4 lg:block">
+          <Link href="/" className="mb-3 flex items-center gap-2 rounded-md px-3 py-2 text-sm text-[#666] hover:bg-[#F6F6F6] hover:text-[#171717]">↗ View storefront</Link>
+          <div className="flex items-center gap-3 px-3 py-2">
+            <span className="flex h-8 w-8 items-center justify-center rounded-full bg-[#FCEFEB] text-xs font-semibold text-[#C8341D]">{accountEmail.slice(0, 1).toUpperCase()}</span>
+            <div className="min-w-0 flex-1"><p className="truncate text-xs font-medium">{accountEmail}</p><p className="mt-0.5 text-[10px] text-[#888]">Administrator</p></div>
+            <button type="button" onClick={signOut} aria-label="Sign out" title="Sign out" className="rounded bg-transparent px-2 py-1 text-sm text-[#777] hover:bg-[#F3F3F3]">↪</button>
           </div>
         </div>
       </aside>
 
       <div className="min-w-0 flex-1">
-        <header className="sticky top-0 z-10 flex items-center justify-between border-b border-[#E6E6E6] bg-white/95 px-5 py-3 backdrop-blur lg:px-9">
-          <div>
-            <p className="text-[10px] font-bold uppercase tracking-[0.19em] text-[#D4381E]">Store management</p>
-            <p className="mt-0.5 text-sm font-semibold text-[#252525]">{accountEmail}</p>
-          </div>
+        <header className="sticky top-0 z-10 flex items-center justify-between border-b border-[#EAEAEA] bg-white px-5 py-3 lg:px-8">
+          <p className="text-sm font-medium text-[#666]">Store management <span className="px-1.5 text-[#CCC]">/</span><span className="text-[#222]">{section === 'overview' ? 'Overview' : nav.find((item) => item.id === section)?.label}</span></p>
           <div className="flex items-center gap-2">
-            <button type="button" onClick={() => void loadData()} disabled={busy} className="rounded-lg border border-[#E2E2E2] bg-white px-3 py-2 text-xs font-semibold text-[#343434] hover:bg-[#F7F7F7] disabled:opacity-50">↻ <span className="hidden sm:inline">Refresh</span></button>
-            <button type="button" onClick={signOut} className="rounded-lg border border-[#E2E2E2] bg-white px-3 py-2 text-xs font-semibold text-[#343434] hover:bg-[#F7F7F7] lg:hidden">Sign out</button>
+            <button type="button" onClick={() => void loadData()} disabled={busy} className="rounded-md border border-[#E2E2E2] bg-white px-3 py-2 text-xs font-medium text-[#444] hover:bg-[#F7F7F7] disabled:opacity-50">Refresh</button>
+            <button type="button" onClick={signOut} className="rounded-md border border-[#E2E2E2] bg-white px-3 py-2 text-xs font-medium text-[#444] hover:bg-[#F7F7F7] lg:hidden">Sign out</button>
           </div>
         </header>
 
-        <main className="mx-auto max-w-[1450px] px-4 py-7 sm:px-6 lg:px-9 lg:py-9">
-          <div className="mb-7 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+        <main className="mx-auto max-w-[1360px] px-4 py-6 sm:px-6 lg:px-8 lg:py-8">
+          <div className="mb-6 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
             <div>
-              <h1 className="font-display text-3xl font-bold tracking-tight text-[#171717] sm:text-[34px]">{section === 'overview' ? 'Dashboard' : nav.find((item) => item.id === section)?.label}</h1>
-              <p className="mt-2 text-sm text-[#777777]">{section === 'overview' ? 'A clear view of your store, orders, and stock.' : section === 'products' ? 'Manage products, categories, and inventory.' : section === 'orders' ? 'Review customer details and move orders through fulfillment.' : 'Choose which customer stories appear on your storefront.'}</p>
+              <h1 className="text-2xl font-semibold tracking-tight text-[#171717]">{section === 'overview' ? 'Dashboard' : nav.find((item) => item.id === section)?.label}</h1>
+              <p className="mt-1.5 text-sm text-[#777]">{section === 'overview' ? 'A clear view of your store, orders, and stock.' : section === 'products' ? 'Manage products, categories, and inventory.' : section === 'orders' ? 'Review customer details and move orders through fulfillment.' : 'Choose which customer stories appear on your storefront.'}</p>
             </div>
-            {section === 'products' && <button type="button" onClick={() => openProductEditor()} className="rounded-lg bg-[#D4381E] px-4 py-2.5 text-sm font-semibold text-white shadow-sm hover:bg-[#B82E17]">＋ Add product</button>}
             {section === 'reviews' && <button type="button" onClick={() => { setMessage(''); setReviewEditor({ draft: { ...emptyReview } }); }} className="rounded-lg bg-[#D4381E] px-4 py-2.5 text-sm font-semibold text-white shadow-sm hover:bg-[#B82E17]">＋ Add review</button>}
           </div>
 
-          {message && <div role="status" className="mb-5 flex items-start justify-between gap-3 rounded-xl border border-[#E5D9BD] bg-[#FFF9E9] px-4 py-3 text-sm text-[#705624]"><p>{message}</p><button type="button" aria-label="Dismiss message" onClick={() => setMessage('')} className="rounded-full bg-transparent px-1 text-lg leading-none">×</button></div>}
-          {busy && <div className="mb-4 h-1 overflow-hidden rounded-full bg-[#E5E7E0]"><div className="h-full w-1/3 animate-pulse rounded-full bg-[#78917B]" /></div>}
+          {message && <div role="status" className="mb-4 flex items-start justify-between gap-3 border-l-2 border-[#D4381E] bg-[#FAFAFA] px-3 py-2.5 text-sm text-[#555]"><p>{message}</p><button type="button" aria-label="Dismiss message" onClick={() => setMessage('')} className="rounded bg-transparent px-1 text-lg leading-none">×</button></div>}
+          {busy && <div className="mb-4 h-0.5 overflow-hidden bg-[#EEEEEE]"><div className="h-full w-1/3 animate-pulse bg-[#D4381E]" /></div>}
 
           {section === 'overview' && (
-            <>
-              <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
-                <StatCard title="Active products" value={products.filter((product) => product.inStock).length} note={`${products.length} total in catalog`} mark="▦" />
-                <StatCard title="Orders to review" value={pendingOrders} note="Waiting for your team" mark="↗" tone={pendingOrders ? 'amber' : 'green'} />
-                <StatCard title="Stock attention" value={lowStock} note="Out of stock or 5 units and under" mark="!" tone={lowStock ? 'amber' : 'green'} />
-                <StatCard title="Published reviews" value={publishedReviews} note={`${reviews.length - publishedReviews} kept as drafts`} mark="★" />
-              </div>
-              <div className="mt-6 grid gap-5 xl:grid-cols-[1.4fr_0.9fr]">
-                <section className="overflow-hidden rounded-2xl border border-[#E3E3E3] bg-white">
-                  <div className="flex items-center justify-between border-b border-[#ECECEC] px-5 py-4"><div><h2 className="font-semibold">Recent orders</h2><p className="mt-0.5 text-xs text-[#858585]">Latest customer requests</p></div><button type="button" onClick={() => setSection('orders')} className="rounded-lg bg-transparent px-2 py-1 text-xs font-semibold text-[#D4381E] hover:bg-[#F5F5F5]">View all →</button></div>
-                  {orders.slice(0, 5).length ? <div className="divide-y divide-[#EEEEEE]">{orders.slice(0, 5).map((order) => <OrderSummary key={order.id} order={order} onClick={() => setSection('orders')} />)}</div> : <EmptyState title="No orders yet" detail="New customer orders will show up here." />}
-                </section>
-                <section className="rounded-2xl border border-[#E3E3E3] bg-white p-5">
-                  <div className="flex items-center justify-between"><div><h2 className="font-semibold">Catalog health</h2><p className="mt-0.5 text-xs text-[#858585]">Stock across your products</p></div><span className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#EFF2EA] text-lg text-[#55705A]">⌁</span></div>
-                  <div className="mt-6 flex items-end justify-between"><span className="text-4xl font-bold tracking-tight">{products.length}</span><span className="text-xs text-[#777777]">products</span></div>
-                  <div className="mt-3 h-2 overflow-hidden rounded-full bg-[#EDEFE9]"><div className="h-full rounded-full bg-[#758F73]" style={{ width: `${products.length ? Math.max(6, (products.filter((product) => product.inStock && product.stock > 0).length / products.length) * 100) : 0}%` }} /></div>
-                  <div className="mt-4 flex justify-between text-xs"><span className="text-[#666666]">Available</span><span className="font-semibold">{products.filter((product) => product.inStock && product.stock > 0).length} items</span></div>
-                  <div className="mt-5 rounded-xl bg-[#F7F6F1] px-4 py-3 text-xs leading-5 text-[#666666]">{lowStock ? `${lowStock} product${lowStock === 1 ? '' : 's'} need a stock review.` : 'Your catalog is in good shape. Keep stock counts current as orders are fulfilled.'}</div>
-                  <button type="button" onClick={() => setSection('products')} className="mt-4 rounded-lg bg-transparent px-1 py-1 text-xs font-semibold text-[#D4381E] hover:bg-[#F5F5F5]">Manage products →</button>
-                </section>
-              </div>
-              <section className="mt-6 rounded-2xl border border-[#E3E3E3] bg-white p-5 sm:p-6"><div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between"><div><p className="text-xs font-bold uppercase tracking-[0.16em] text-[#9A4A30]">Quick actions</p><h2 className="mt-1 text-lg font-semibold">What would you like to update?</h2></div><div className="flex flex-wrap gap-2"><button onClick={() => { setSection('products'); openProductEditor(); }} className="rounded-xl border border-[#DEE2DA] bg-white px-3.5 py-2.5 text-xs font-semibold hover:bg-[#F7F8F5]">＋ Add a product</button><button onClick={() => setSection('orders')} className="rounded-xl border border-[#DEE2DA] bg-white px-3.5 py-2.5 text-xs font-semibold hover:bg-[#F7F8F5]">↗ Review orders</button><button onClick={() => setSection('reviews')} className="rounded-xl border border-[#DEE2DA] bg-white px-3.5 py-2.5 text-xs font-semibold hover:bg-[#F7F8F5]">★ Manage reviews</button></div></div></section>
-            </>
+            <div className="space-y-6">
+              <section className="grid divide-y divide-[#EAEAEA] border-y border-[#EAEAEA] sm:grid-cols-3 sm:divide-x sm:divide-y-0">
+                <div className="py-4 sm:px-5"><p className="text-xs text-[#777]">Products</p><p className="mt-1 text-2xl font-semibold">{products.length}</p><p className="mt-1 text-[11px] text-[#888]">{lowStock} need stock attention</p></div>
+                <div className="py-4 sm:px-5"><p className="text-xs text-[#777]">Pending orders</p><p className="mt-1 text-2xl font-semibold">{pendingOrders}</p><p className="mt-1 text-[11px] text-[#888]">Awaiting review</p></div>
+                <div className="py-4 sm:px-5"><p className="text-xs text-[#777]">Published reviews</p><p className="mt-1 text-2xl font-semibold">{publishedReviews}</p><p className="mt-1 text-[11px] text-[#888]">{reviews.length - publishedReviews} drafts</p></div>
+              </section>
+              <section className="overflow-hidden border-y border-[#EAEAEA] bg-white">
+                <div className="flex items-center justify-between border-b border-[#EAEAEA] py-3">
+                  <div><h2 className="text-sm font-semibold">Recent orders</h2><p className="mt-1 text-xs text-[#888]">Your latest customer orders</p></div>
+                  <button type="button" onClick={() => setSection('orders')} className="bg-transparent px-1 py-1 text-xs font-medium text-[#C8341D] hover:underline">View all</button>
+                </div>
+                {orders.slice(0, 6).length ? <div className="divide-y divide-[#EEEEEE]">{orders.slice(0, 6).map((order) => <OrderSummary key={order.id} order={order} onClick={() => setSection('orders')} />)}</div> : <EmptyState title="No orders yet" detail="New customer orders will appear here." />}
+              </section>
+            </div>
           )}
 
           {section === 'products' && (
-            <section className="overflow-hidden rounded-xl border border-[#E3E3E3] bg-white shadow-[0_2px_8px_rgba(0,0,0,0.03)]">
-              <div className="flex flex-col gap-4 border-b border-[#ECECEC] px-4 pb-0 pt-5 sm:px-6">
+            <section className="overflow-hidden border-y border-[#EAEAEA] bg-white">
+              <div className="flex flex-col gap-4 border-b border-[#EAEAEA] pb-3 pt-2">
                 <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
                   <div>
-                    <h2 className="font-semibold text-[#202020]">Products <span className="ml-1 rounded-full bg-[#F1F1F1] px-2 py-0.5 text-[10px] font-medium text-[#777]">{products.length}</span></h2>
-                    <p className="mt-1 text-xs text-[#858585]">Manage your beef, steaks, and pasture chicken.</p>
+                    <h2 className="text-sm font-semibold">Products <span className="ml-1 text-xs font-normal text-[#888]">{products.length}</span></h2>
+                    <p className="mt-1 text-xs text-[#888]">Beef, steaks, and pasture chicken</p>
                   </div>
-                  <div className="flex flex-col gap-2 sm:flex-row">
-                    <label className="relative block w-full sm:w-[230px]">
+                  <div className="flex gap-2">
+                    <label className="relative block min-w-0 flex-1 sm:w-[220px]">
                       <span className="sr-only">Search products</span>
-                      <input className="w-full rounded-md border border-[#DEDEDE] bg-white py-2 pl-9 pr-3 text-xs text-[#242424] placeholder:text-[#999] focus:border-[#D4381E] focus:outline-none focus:ring-2 focus:ring-[#D4381E]/10" value={search} onChange={(event) => setSearch(event.target.value)} placeholder="Search by name" />
-                      <span className="pointer-events-none absolute left-3 top-1.5 text-sm text-[#929292]">⌕</span>
+                      <input className="w-full rounded-md border border-[#DEDEDE] bg-white py-2 pl-8 pr-3 text-xs placeholder:text-[#999] focus:border-[#D4381E] focus:outline-none" value={search} onChange={(event) => setSearch(event.target.value)} placeholder="Search products" />
+                      <span aria-hidden="true" className="pointer-events-none absolute left-2.5 top-1.5 text-sm text-[#999]">⌕</span>
                     </label>
-                    <button type="button" onClick={() => openProductEditor()} className="rounded-md bg-[#D4381E] px-3.5 py-2 text-xs font-semibold text-white hover:bg-[#B82E17]">＋ Add new item</button>
+                    <button type="button" onClick={() => openProductEditor()} className="shrink-0 rounded-md bg-[#D4381E] px-3 py-2 text-xs font-medium text-white hover:bg-[#B82E17]">＋ Add product</button>
                   </div>
                 </div>
-                <div className="flex gap-5 overflow-x-auto" role="tablist" aria-label="Filter products by category">
+                <div className="flex gap-4 overflow-x-auto" role="tablist" aria-label="Filter products by category">
                   {['All', ...categories].map((category) => (
-                    <button key={category} type="button" role="tab" aria-selected={categoryFilter === category} onClick={() => setCategoryFilter(category)} className={'shrink-0 border-b-2 px-0.5 pb-2.5 text-xs font-semibold transition-colors ' + (categoryFilter === category ? 'border-[#D4381E] text-[#D4381E]' : 'border-transparent text-[#777] hover:text-[#222]')}>{category}{category === 'All' ? ' (' + products.length + ')' : ''}</button>
+                    <button key={category} type="button" role="tab" aria-selected={categoryFilter === category} onClick={() => setCategoryFilter(category)} className={'shrink-0 border-b-2 px-0.5 pb-2 text-xs ' + (categoryFilter === category ? 'border-[#D4381E] font-semibold text-[#C8341D]' : 'border-transparent text-[#777] hover:text-[#222]')}>{category}</button>
                   ))}
                 </div>
               </div>
               {filteredProducts.length ? (
                 <div className="overflow-x-auto">
-                  <table className="w-full min-w-[900px] text-left text-sm">
-                    <thead className="bg-[#FBFBFB] text-[10px] uppercase tracking-[0.1em] text-[#777]">
-                      <tr><th className="px-5 py-3.5 font-semibold">Product</th><th className="px-3 py-3.5 font-semibold">Item ID</th><th className="px-3 py-3.5 font-semibold">Category</th><th className="px-3 py-3.5 font-semibold">Price</th><th className="px-3 py-3.5 font-semibold">Ranch</th><th className="px-3 py-3.5 font-semibold">Stock</th><th className="px-5 py-3.5 text-right font-semibold">Action</th></tr>
+                  <table className="w-full min-w-[680px] text-left text-sm">
+                    <thead className="text-[10px] uppercase tracking-[0.08em] text-[#888]">
+                      <tr><th className="py-3 pr-4 font-medium">Product</th><th className="px-3 py-3 font-medium">Category</th><th className="px-3 py-3 font-medium">Price</th><th className="px-3 py-3 font-medium">Stock</th><th className="py-3 pl-3 text-right font-medium">Action</th></tr>
                     </thead>
                     <tbody className="divide-y divide-[#EEEEEE]">
                       {filteredProducts.map((product) => (
-                        <tr key={product.id} className="transition-colors hover:bg-[#FFFDFC]">
-                          <td className="px-5 py-3">
+                        <tr key={product.id} className="hover:bg-[#FCFCFC]">
+                          <td className="py-3 pr-4">
                             <div className="flex items-center gap-3">
-                              <img src={product.imageUrl} alt="" className="h-10 w-12 rounded-md bg-[#F1F1F1] object-cover" />
-                              <div className="max-w-[250px]"><p className="truncate text-xs font-semibold text-[#272727]">{product.name}</p><p className="mt-1 truncate text-[10px] text-[#888]">{product.weightLabel} · {product.cutType}</p></div>
+                              <img src={product.imageUrl} alt="" className="h-10 w-12 rounded-sm bg-[#F2F2F2] object-cover" />
+                              <div className="min-w-0"><p className="truncate text-xs font-medium">{product.name}</p><p className="mt-1 truncate text-[10px] text-[#888]">{product.weightLabel} · {product.cutType}</p></div>
                             </div>
                           </td>
-                          <td className="px-3 py-3 text-[11px] text-[#777]">#{product.id.slice(0, 8).toUpperCase()}</td>
-                          <td className="px-3 py-3 text-[11px] text-[#555]">{product.category}</td>
-                          <td className="px-3 py-3 text-xs font-semibold tabular-nums text-[#2A2A2A]">{formatCurrency(product.priceCents)}</td>
-                          <td className="px-3 py-3 text-[11px] text-[#666]">{product.ranchOrigin}</td>
-                          <td className="px-3 py-3"><span className="text-xs font-semibold text-[#333]">{product.stock}</span><span className="ml-1 text-[10px] text-[#888]">units</span><div className="mt-1"><Pill tone={product.inStock && product.stock > 0 ? 'green' : 'red'}>{product.inStock && product.stock > 0 ? 'Available' : 'Sold out'}</Pill></div></td>
-                          <td className="px-5 py-3 text-right">
+                          <td className="px-3 py-3 text-xs text-[#666]">{product.category}</td>
+                          <td className="px-3 py-3 text-xs font-medium tabular-nums">{formatCurrency(product.priceCents)}</td>
+                          <td className="px-3 py-3"><span className="text-xs">{product.stock} units</span><p className={'mt-1 text-[10px] ' + (product.inStock && product.stock > 0 ? 'text-[#777]' : 'font-medium text-[#C8341D]')}>{product.inStock && product.stock > 0 ? 'Available' : 'Sold out'}</p></td>
+                          <td className="py-3 pl-3 text-right">
                             <div className="relative inline-block">
-                              <button type="button" aria-label={'Actions for ' + product.name} aria-expanded={openProductMenuId === product.id} onClick={() => setOpenProductMenuId(openProductMenuId === product.id ? null : product.id)} className="rounded-md bg-transparent px-2 py-1 text-lg leading-none text-[#666] hover:bg-[#F2F2F2]">···</button>
-                              {openProductMenuId === product.id && <div className="absolute right-0 top-full z-20 mt-1 w-40 rounded-md border border-[#E5E5E5] bg-white p-1 text-left shadow-lg"><button type="button" onClick={() => { setOpenProductMenuId(null); openProductEditor(product); }} className="w-full rounded px-3 py-2 text-left text-xs text-[#333] hover:bg-[#F5F5F5]">Edit product details</button><button type="button" onClick={() => { setOpenProductMenuId(null); void deleteProduct(product); }} className="w-full rounded px-3 py-2 text-left text-xs font-medium text-[#C4311C] hover:bg-[#FFF2EF]">Delete product</button></div>}
+                              <button type="button" aria-label={'Actions for ' + product.name} aria-expanded={openProductMenuId === product.id} onClick={() => setOpenProductMenuId(openProductMenuId === product.id ? null : product.id)} className="rounded bg-transparent px-2 py-1 text-base leading-none text-[#777] hover:bg-[#F2F2F2]">···</button>
+                              {openProductMenuId === product.id && <div className="absolute right-0 top-full z-20 mt-1 w-36 border border-[#E5E5E5] bg-white p-1 text-left shadow-sm"><button type="button" onClick={() => { setOpenProductMenuId(null); openProductEditor(product); }} className="w-full bg-transparent px-2 py-2 text-left text-xs hover:bg-[#F5F5F5]">Edit details</button><button type="button" onClick={() => { setOpenProductMenuId(null); void deleteProduct(product); }} className="w-full bg-transparent px-2 py-2 text-left text-xs text-[#C4311C] hover:bg-[#FFF2EF]">Delete product</button></div>}
                             </div>
                           </td>
                         </tr>
@@ -398,7 +380,7 @@ export function AdminDashboard() {
                     </tbody>
                   </table>
                 </div>
-              ) : <EmptyState title="No matching products" detail="Try another search or choose a different category." />}
+              ) : <EmptyState title="No matching products" detail="Try another search or category." />}
             </section>
           )}
 
@@ -410,9 +392,21 @@ export function AdminDashboard() {
           )}
 
           {section === 'reviews' && (
-            <section className="overflow-hidden rounded-2xl border border-[#E3E3E3] bg-white">
-              <div className="border-b border-[#ECECEC] px-5 py-4"><h2 className="font-semibold">Customer stories <span className="ml-1 text-xs font-medium text-[#888888]">{reviews.length}</span></h2><p className="mt-0.5 text-xs text-[#858585]">Only published reviews are shown on the home page.</p></div>
-              {reviews.length ? <div className="grid gap-3 p-4 md:grid-cols-2 xl:grid-cols-3">{reviews.map((review) => <article key={review.id} className="flex flex-col rounded-xl border border-[#E7E9E2] bg-[#FEFEFC] p-4"><div className="flex items-start justify-between gap-2"><div><p className="text-sm font-semibold">{review.author}</p><p className="mt-1 text-sm tracking-[0.12em] text-[#AE8145]">{'★'.repeat(review.rating)}<span className="text-[#E6E0D4]">{'★'.repeat(5 - review.rating)}</span></p></div><Pill tone={review.status === 'published' ? 'green' : 'neutral'}>{review.status || 'draft'}</Pill></div><p className="mt-4 flex-1 text-sm leading-6 text-[#666666]">“{review.quote}”</p><div className="mt-4 flex flex-wrap gap-1 border-t border-[#EFF0EB] pt-3"><button onClick={() => { setMessage(''); setReviewEditor({ id: review.id, draft: { author: review.author, rating: review.rating, quote: review.quote, status: review.status || 'draft' } }); }} className="rounded-lg bg-transparent px-2.5 py-1.5 text-xs font-semibold text-[#D4381E] hover:bg-[#F5F5F5]">Edit</button><button onClick={() => void toggleReview(review)} className="rounded-lg bg-transparent px-2.5 py-1.5 text-xs font-semibold text-[#555555] hover:bg-[#F5F5F5]">{review.status === 'published' ? 'Move to drafts' : 'Publish'}</button><button onClick={() => void deleteReview(review)} className="ml-auto rounded-lg bg-transparent px-2.5 py-1.5 text-xs font-semibold text-[#A35E51] hover:bg-[#FFF1EE]">Delete</button></div></article>)}</div> : <EmptyState title="No reviews yet" detail="Add your first customer review and choose whether to publish it." />}
+            <section className="overflow-hidden border-y border-[#EAEAEA] bg-white">
+              <div className="flex items-center justify-between border-b border-[#EAEAEA] py-3">
+                <div><h2 className="text-sm font-semibold">Reviews <span className="ml-1 text-xs font-normal text-[#888]">{reviews.length}</span></h2><p className="mt-1 text-xs text-[#888]">Published reviews appear on the home page.</p></div>
+              </div>
+              {reviews.length ? (
+                <div className="divide-y divide-[#EEEEEE]">
+                  {reviews.map((review) => (
+                    <article key={review.id} className="grid gap-3 py-4 sm:grid-cols-[minmax(0,1fr)_100px_170px] sm:items-start">
+                      <div><p className="text-sm font-medium">{review.author}</p><p className="mt-1 text-xs leading-5 text-[#666]">{review.quote}</p></div>
+                      <div className="text-xs text-[#A37435]">{'★'.repeat(review.rating)}<span className="text-[#DDD]">{'★'.repeat(5 - review.rating)}</span></div>
+                      <div className="flex items-center justify-between gap-2 sm:justify-end"><Pill tone={review.status === 'published' ? 'green' : 'neutral'}>{review.status || 'draft'}</Pill><button onClick={() => { setMessage(''); setReviewEditor({ id: review.id, draft: { author: review.author, rating: review.rating, quote: review.quote, status: review.status || 'draft' } }); }} className="bg-transparent px-2 py-1 text-xs text-[#555] hover:text-[#C8341D]">Edit</button><button onClick={() => void toggleReview(review)} className="bg-transparent px-2 py-1 text-xs text-[#555] hover:text-[#C8341D]">{review.status === 'published' ? 'Unpublish' : 'Publish'}</button><button onClick={() => void deleteReview(review)} className="bg-transparent px-2 py-1 text-xs text-[#C4311C]">Delete</button></div>
+                    </article>
+                  ))}
+                </div>
+              ) : <EmptyState title="No reviews yet" detail="Add your first customer review." />}
             </section>
           )}
         </main>
@@ -422,10 +416,6 @@ export function AdminDashboard() {
       {reviewEditor && <ReviewModal editor={reviewEditor} busy={busy} error={message} onClose={() => setReviewEditor(null)} onSave={saveReview} onChange={(draft) => setReviewEditor((current) => current ? { ...current, draft } : current)} />}
     </div>
   );
-}
-
-function StatCard({ title, value, note, mark, tone = 'green' }: { title: string; value: number; note: string; mark: string; tone?: 'green' | 'amber' }) {
-  return <article className="rounded-2xl border border-[#E3E3E3] bg-white p-5"><div className="flex items-center justify-between"><p className="text-sm font-semibold text-[#555555]">{title}</p><span className={`flex h-9 w-9 items-center justify-center rounded-xl text-base ${tone === 'amber' ? 'bg-[#FFF3DF] text-[#A2752E]' : 'bg-[#EDF2E9] text-[#58725D]'}`}>{mark}</span></div><p className="mt-4 text-3xl font-bold tracking-tight tabular-nums">{value}</p><p className="mt-1.5 text-xs text-[#888888]">{note}</p></article>;
 }
 
 function EmptyState({ title, detail }: { title: string; detail: string }) {
