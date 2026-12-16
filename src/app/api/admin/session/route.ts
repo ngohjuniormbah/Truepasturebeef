@@ -14,7 +14,7 @@ export async function GET(request: Request) {
 
 export async function POST(request: Request) {
   const supabase = getSupabaseAdmin();
-  if (!supabase || !process.env.ADMIN_USERNAME || !process.env.ADMIN_PASSWORD || process.env.ADMIN_PASSWORD.length < 16) {
+  if (!supabase || !process.env.ADMIN_USERNAME || !process.env.ADMIN_PASSWORD) {
     return NextResponse.json({ error: 'Admin login is not configured. Set the admin credentials and Supabase keys in Vercel.' }, { status: 503, headers: { 'Cache-Control': 'no-store' } });
   }
   let body: unknown;

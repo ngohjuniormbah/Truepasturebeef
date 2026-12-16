@@ -26,7 +26,7 @@ function matchesSecret(actual: string, expected: string) {
 export function validateAdminCredentials(username: string, password: string) {
   const expectedUsername = process.env.ADMIN_USERNAME;
   const expectedPassword = process.env.ADMIN_PASSWORD;
-  if (!expectedUsername || !expectedPassword || expectedPassword.length < 16) return false;
+  if (!expectedUsername || !expectedPassword) return false;
   return matchesSecret(username, expectedUsername) && matchesSecret(password, expectedPassword);
 }
 
@@ -55,7 +55,7 @@ export async function requireAdmin(request: Request): Promise<AdminAccess> {
   const supabase = getSupabaseAdmin();
   const username = process.env.ADMIN_USERNAME;
   const password = process.env.ADMIN_PASSWORD;
-  if (!supabase || !username || !password || password.length < 16) {
+  if (!supabase || !username || !password) {
     return { ok: false, response: NextResponse.json({ error: 'Set the Supabase keys and admin credentials in Vercel.' }, { status: 503, headers: { 'Cache-Control': 'no-store' } }) };
   }
 

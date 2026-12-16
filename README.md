@@ -29,4 +29,4 @@ The first catalog and review request seeds the Supabase tables from `src/data/se
 
 ## Admin dashboard
 
-Add two server-only Vercel environment variables: `ADMIN_USERNAME` and `ADMIN_PASSWORD`. Use a unique password with at least 16 characters. Open `/admin` and sign in with those credentials. The server rate-limits login attempts and keeps the signed session in an HTTP-only cookie. Admin APIs verify that session before accessing customer or catalog data. Product image uploads accept JPEG, PNG, or WebP files up to 5 MB and are stored in the `product-images` bucket created by the schema.
+Add two server-only Vercel environment variables: `ADMIN_USERNAME` and `ADMIN_PASSWORD`. The password can be any non-empty length. Open `/admin` and sign in with those credentials. The server rate-limits login attempts and keeps the signed session in an HTTP-only cookie. Admin APIs verify that session before accessing customer or catalog data. Product image uploads accept JPEG, PNG, or WebP files up to 5 MB and are stored in the `product-images` bucket created by the schema.
