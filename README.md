@@ -21,7 +21,7 @@ Import this GitHub repository in Vercel and keep the detected Next.js defaults. 
 
 1. Create a Supabase project.
 2. Run [`supabase/schema.sql`](supabase/schema.sql) in the Supabase SQL Editor.
-3. In Vercel project settings, add `SUPABASE_URL` and `SUPABASE_SECRET_KEY` as sensitive server environment variables, plus `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` for admin sign-in, then redeploy.
+3. In Vercel project settings, add `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`, and `SUPABASE_SECRET_KEY`, then redeploy. The URL is shared by the browser and server; the secret key stays server-only.
 
 The secret key is used only by server route handlers. Orders are validated on the server and their prices are recalculated from the catalog; the browser cannot write directly to the database. Tables have Row Level Security enabled and no public access policies. Requests are rate limited through a database function.
 
