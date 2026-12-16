@@ -5,7 +5,6 @@ import Link from 'next/link';
 import { FormEvent, useCallback, useEffect, useMemo, useState } from 'react';
 import { PRODUCT_IMAGE_PRESETS } from '../../data/seedProducts';
 import { formatCurrency } from '../../lib/format';
-import { getSupabaseBrowser } from '../../lib/supabase-browser';
 import type { Order, OrderStatus, Product, ProductInput, Review, ReviewInput } from '../../types/store';
 
 type AdminOrder = Order & { createdAt: string };
@@ -30,13 +29,9 @@ const emptyProduct: ProductDraft = {
 const emptyReview: ReviewDraft = { author: '', rating: 5, quote: '', status: 'draft' };
 
 async function apiRequest<T>(path: string, options: RequestInit = {}): Promise<T> {
-  const client = getSupabaseBrowser();
-  const { data } = await client?.auth.getSession() ?? { data: { session: null } };
-  if (!data.session) throw new Error('Your admin session has expired. Please sign in again.');
   const headers = new Headers(options.headers);
-  headers.set('Authorization', `Bearer ${data.session.access_token}`);
   if (options.body && !(options.body instanceof FormData)) headers.set('Content-Type', 'application/json');
-  const response = await fetch(path, { ...options, headers, cache: 'no-store' });
+  const response = await fetch(path, { ...options, headers, credentials: 'same-origin', cache: 'no-store' });
   const payload = await response.json().catch(() => ({}));
   if (!response.ok) throw new Error(typeof payload.error === 'string' ? payload.error : 'That change could not be saved.');
   return payload as T;
@@ -68,7 +63,7 @@ function Pill({ children, tone = 'neutral' }: { children: React.ReactNode; tone?
 export function AdminDashboard() {
   const [section, setSection] = useState<Section>('overview');
   const [phase, setPhase] = useState<'checking' | 'login' | 'ready'>('checking');
-  const [email, setEmail] = useState('');
+  const [username, setUsername] = useState('');
   const [accountEmail, setAccountEmail] = useState('');
   const [password, setPassword] = useState('');
   const [message, setMessage] = useState('');
@@ -103,23 +98,18 @@ export function AdminDashboard() {
   useEffect(() => {
     let live = true;
     const check = async () => {
-      const client = getSupabaseBrowser();
-      if (!client) {
-        if (live) { setPhase('login'); setMessage('Add the Supabase URL and publishable key to enable admin sign-in.'); }
-        return;
-      }
-      const { data } = await client.auth.getSession();
-      if (!data.session) { if (live) setPhase('login'); return; }
       try {
-        const response = await apiRequest<{ email: string | null }>('/api/admin/session');
+        const response = await apiRequest<{ username: string }>('/api/admin/session');
         if (live) {
-          setAccountEmail(response.email || data.session.user.email || 'Admin');
+          setAccountEmail(response.username || 'Admin');
           setPhase('ready');
           void loadData();
         }
-      } catch {
-        await client.auth.signOut();
-        if (live) setPhase('login');
+      } catch (error) {
+        if (live) {
+          setPhase('login');
+          if (error instanceof Error && error.message !== 'Sign in to continue.') setMessage(error.message);
+        }
       }
     };
     void check();
@@ -139,30 +129,21 @@ export function AdminDashboard() {
     event.preventDefault();
     setBusy(true);
     setMessage('');
-    const client = getSupabaseBrowser();
-    if (!client) { setMessage('Add the Supabase URL and publishable key to enable admin sign-in.'); setBusy(false); return; }
-    const { data, error } = await client.auth.signInWithPassword({ email: email.trim(), password });
-    if (error || !data.session) {
-      setMessage(error?.message || 'We could not sign you in. Check your email and password.');
-      setBusy(false);
-      return;
-    }
     try {
-      const admin = await apiRequest<{ email: string | null }>('/api/admin/session');
-      setAccountEmail(admin.email || data.user.email || email);
+      const admin = await apiRequest<{ username: string }>('/api/admin/session', { method: 'POST', body: JSON.stringify({ username: username.trim(), password }) });
+      setAccountEmail(admin.username || username);
       setPhase('ready');
       setPassword('');
       await loadData();
     } catch (error) {
-      await client.auth.signOut();
-      setMessage(error instanceof Error ? error.message : 'This account does not have admin access.');
+      setMessage(error instanceof Error ? error.message : 'We could not sign you in.');
     } finally {
       setBusy(false);
     }
   };
 
   const signOut = async () => {
-    await getSupabaseBrowser()?.auth.signOut();
+    await fetch('/api/admin/session', { method: 'DELETE', credentials: 'same-origin' });
     setProducts([]); setOrders([]); setReviews([]); setPhase('login'); setMessage('');
   };
 
@@ -260,7 +241,6 @@ export function AdminDashboard() {
   }
 
   if (phase === 'login') {
-    const supabaseReady = Boolean(process.env.NEXT_PUBLIC_SUPABASE_URL && process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY);
     return (
       <div className="flex min-h-screen items-center justify-center bg-[#F4F3EE] px-5 py-12 text-[#243128]">
         <div className="w-full max-w-[440px] rounded-[26px] border border-[#E5E5DE] bg-white p-7 shadow-[0_20px_60px_rgba(41,53,44,0.08)] sm:p-9">
@@ -271,11 +251,10 @@ export function AdminDashboard() {
           <h1 className="mt-2 font-display text-3xl font-bold tracking-tight">Admin sign in</h1>
           <p className="mt-2 text-sm leading-6 text-[#6B756B]">Manage products, customer orders, and the reviews shown in your store.</p>
           <form onSubmit={signIn} className="mt-7 space-y-4">
-            <label className="block text-sm font-semibold">Email<input className={fieldClass()} type="email" autoComplete="username" value={email} onChange={(event) => setEmail(event.target.value)} required /></label>
+            <label className="block text-sm font-semibold">Username<input className={fieldClass()} type="text" autoComplete="username" value={username} onChange={(event) => setUsername(event.target.value)} required /></label>
             <label className="block text-sm font-semibold">Password<input className={fieldClass()} type="password" autoComplete="current-password" value={password} onChange={(event) => setPassword(event.target.value)} required /></label>
             {message && <p role="alert" className="rounded-xl bg-[#FFF4E3] px-3.5 py-3 text-sm leading-5 text-[#79500D]">{message}</p>}
-            {!supabaseReady && <p className="rounded-xl bg-[#FFF4E3] px-3.5 py-3 text-sm leading-5 text-[#79500D]">Add <code>NEXT_PUBLIC_SUPABASE_URL</code> and <code>NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY</code> to enable sign in.</p>}
-            <button disabled={busy || !supabaseReady} className="w-full rounded-xl bg-[#263A2E] px-4 py-3 text-sm font-semibold text-white hover:bg-[#344F3D] disabled:cursor-not-allowed disabled:opacity-50">{busy ? 'Signing in…' : 'Sign in securely'}</button>
+            <button disabled={busy} className="w-full rounded-xl bg-[#263A2E] px-4 py-3 text-sm font-semibold text-white hover:bg-[#344F3D] disabled:cursor-not-allowed disabled:opacity-50">{busy ? 'Signing in…' : 'Sign in securely'}</button>
           </form>
           <Link href="/" className="mt-6 inline-block text-sm font-semibold text-[#687368] hover:text-[#263A2E]">← Back to storefront</Link>
         </div>
