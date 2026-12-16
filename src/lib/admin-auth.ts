@@ -1,57 +1,71 @@
 import 'server-only';
 
-import { createClient } from '@supabase/supabase-js';
+import { createHash, createHmac, timingSafeEqual } from 'node:crypto';
 import { NextResponse } from 'next/server';
 import { getSupabaseAdmin } from './supabase-server';
 
+export const ADMIN_SESSION_COOKIE = 'tpb_admin_session';
+const SESSION_SECONDS = 60 * 60 * 12;
+
 export type AdminAccess =
-  | { ok: true; userId: string; email: string | null; supabase: NonNullable<ReturnType<typeof getSupabaseAdmin>> }
+  | { ok: true; userId: string; username: string; supabase: NonNullable<ReturnType<typeof getSupabaseAdmin>> }
   | { ok: false; response: NextResponse };
 
-export async function requireAdmin(request: Request): Promise<AdminAccess> {
-  const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
-  const publishableKey = process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY;
-  const serviceClient = getSupabaseAdmin();
-  if (!url || !publishableKey || !serviceClient) {
-    return {
-      ok: false,
-      response: NextResponse.json(
-        { error: 'Admin tools are not connected yet. Configure Supabase and run the latest schema.' },
-        { status: 503, headers: { 'Cache-Control': 'no-store' } }
-      ),
-    };
-  }
+function signature(expires: string) {
+  return createHmac('sha256', process.env.SUPABASE_SERVICE_ROLE_KEY || '')
+    .update(`${process.env.ADMIN_USERNAME}:${expires}`)
+    .digest('hex');
+}
 
-  const token = request.headers.get('authorization')?.match(/^Bearer\s+(.+)$/i)?.[1];
-  if (!token) {
-    return { ok: false, response: NextResponse.json({ error: 'Sign in to continue.' }, { status: 401 }) };
-  }
+function matchesSecret(actual: string, expected: string) {
+  const actualHash = createHash('sha256').update(actual).digest();
+  const expectedHash = createHash('sha256').update(expected).digest();
+  return timingSafeEqual(actualHash, expectedHash);
+}
 
-  const authClient = createClient(url, publishableKey, {
-    auth: { autoRefreshToken: false, persistSession: false, detectSessionInUrl: false },
+export function validateAdminCredentials(username: string, password: string) {
+  const expectedUsername = process.env.ADMIN_USERNAME;
+  const expectedPassword = process.env.ADMIN_PASSWORD;
+  if (!expectedUsername || !expectedPassword || expectedPassword.length < 16) return false;
+  return matchesSecret(username, expectedUsername) && matchesSecret(password, expectedPassword);
+}
+
+export function createAdminSession() {
+  const expires = String(Math.floor(Date.now() / 1000) + SESSION_SECONDS);
+  return { value: `${expires}.${signature(expires)}`, maxAge: SESSION_SECONDS };
+}
+
+export function setAdminSessionCookie(response: NextResponse, value: string, maxAge: number) {
+  response.cookies.set(ADMIN_SESSION_COOKIE, value, {
+    httpOnly: true,
+    secure: process.env.NODE_ENV === 'production',
+    sameSite: 'strict',
+    path: '/',
+    maxAge,
   });
-  const { data: authData, error: authError } = await authClient.auth.getUser(token);
-  if (authError || !authData.user) {
-    return { ok: false, response: NextResponse.json({ error: 'Your session has expired. Please sign in again.' }, { status: 401 }) };
+}
+
+function cookieValue(request: Request) {
+  const header = request.headers.get('cookie') || '';
+  const item = header.split(';').map((part) => part.trim()).find((part) => part.startsWith(`${ADMIN_SESSION_COOKIE}=`));
+  return item?.slice(ADMIN_SESSION_COOKIE.length + 1) || '';
+}
+
+export async function requireAdmin(request: Request): Promise<AdminAccess> {
+  const supabase = getSupabaseAdmin();
+  const username = process.env.ADMIN_USERNAME;
+  const password = process.env.ADMIN_PASSWORD;
+  if (!supabase || !username || !password || password.length < 16) {
+    return { ok: false, response: NextResponse.json({ error: 'Set the Supabase keys and admin credentials in Vercel.' }, { status: 503, headers: { 'Cache-Control': 'no-store' } }) };
   }
 
-  const { data: adminRow, error: adminError } = await serviceClient
-    .from('admin_users')
-    .select('user_id')
-    .eq('user_id', authData.user.id)
-    .maybeSingle();
-  if (adminError) {
-    return {
-      ok: false,
-      response: NextResponse.json(
-        { error: 'Admin access is not configured. Run the latest Supabase schema and add your admin user.' },
-        { status: 503, headers: { 'Cache-Control': 'no-store' } }
-      ),
-    };
+  const [expires, suppliedSignature] = cookieValue(request).split('.');
+  if (!expires || !suppliedSignature || !/^\d{10}$/.test(expires) || Number(expires) <= Math.floor(Date.now() / 1000)) {
+    return { ok: false, response: NextResponse.json({ error: 'Sign in to continue.' }, { status: 401, headers: { 'Cache-Control': 'no-store' } }) };
   }
-  if (!adminRow) {
-    return { ok: false, response: NextResponse.json({ error: 'This account does not have admin access.' }, { status: 403 }) };
+  const expected = signature(expires);
+  if (!/^[a-f0-9]{64}$/.test(suppliedSignature) || !timingSafeEqual(Buffer.from(suppliedSignature), Buffer.from(expected))) {
+    return { ok: false, response: NextResponse.json({ error: 'Sign in to continue.' }, { status: 401, headers: { 'Cache-Control': 'no-store' } }) };
   }
-
-  return { ok: true, userId: authData.user.id, email: authData.user.email ?? null, supabase: serviceClient };
+  return { ok: true, userId: 'admin', username, supabase };
 }

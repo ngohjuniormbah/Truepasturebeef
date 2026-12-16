@@ -72,11 +72,6 @@ create table if not exists public.reviews (
 
 create index if not exists reviews_status_idx on public.reviews (status, created_at desc);
 
-create table if not exists public.admin_users (
-  user_id uuid primary key references auth.users(id) on delete cascade,
-  created_at timestamptz not null default now()
-);
-
 create table if not exists public.store_settings (
   key text primary key,
   value text not null,
@@ -87,13 +82,18 @@ alter table public.orders enable row level security;
 alter table public.inquiries enable row level security;
 alter table public.products enable row level security;
 alter table public.reviews enable row level security;
-alter table public.admin_users enable row level security;
 alter table public.store_settings enable row level security;
-revoke all on table public.orders, public.inquiries, public.products, public.reviews, public.admin_users, public.store_settings from public, anon, authenticated;
-grant insert, select, update, delete on table public.orders, public.inquiries, public.products, public.reviews, public.admin_users, public.store_settings to service_role;
+revoke all on table public.orders, public.inquiries, public.products, public.reviews, public.store_settings from public, anon, authenticated;
+grant insert, select, update, delete on table public.orders, public.inquiries, public.products, public.reviews, public.store_settings to service_role;
+grant select on table public.products, public.reviews to anon;
+
+drop policy if exists products_public_read on public.products;
+create policy products_public_read on public.products for select to anon using (true);
+drop policy if exists published_reviews_public_read on public.reviews;
+create policy published_reviews_public_read on public.reviews for select to anon using (status = 'published');
 
 -- Public product photos are readable by visitors; uploads only happen through
--- authenticated server routes that first check admin_users.
+-- authenticated server routes that first validate the signed admin session.
 insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_types)
 values ('product-images', 'product-images', true, 5242880, array['image/jpeg', 'image/png', 'image/webp'])
 on conflict (id) do update set
