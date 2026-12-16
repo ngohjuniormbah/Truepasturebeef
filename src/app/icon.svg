@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <title>TruePastureBeefs</title>
+  <rect x="2" y="2" width="60" height="60" rx="18" fill="#24382e" stroke="#e3c37a" stroke-width="2" />
+  <path d="M22 22c-5-2-8-5-10-11 6 1 11 4 14 9m16 2c5-2 8-5 10-11-6 1-11 4-14 9" fill="none" stroke="#e3c37a" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.5" />
+  <path d="M21 28c-6-2-9-4-13-2 2 6 7 10 14 11m21-9c6-2 9-4 13-2-2 6-7 10-14 11" fill="#f2e8d6" />
+  <path d="M22 25c2-4 6-6 10-6s8 2 10 6l3 9-2 11c-1 6-5 10-11 13-6-3-10-7-11-13l-2-11 3-9Z" fill="#f2e8d6" />
+  <path d="M28 20c1-3 3-5 4-6 1 1 3 3 4 6" fill="#e3c37a" />
+  <circle cx="26.5" cy="35" r="1.8" fill="#24382e" />
+  <circle cx="37.5" cy="35" r="1.8" fill="#24382e" />
+  <ellipse cx="32" cy="45" rx="8" ry="5.5" fill="#bd604b" />
+  <ellipse cx="29" cy="45" rx="1.2" ry="1.6" fill="#71392f" />
+  <ellipse cx="35" cy="45" rx="1.2" ry="1.6" fill="#71392f" />
+  <path d="M29 51c2 1 4 1 6 0" fill="none" stroke="#71392f" stroke-linecap="round" stroke-width="1.3" />
+</svg>
