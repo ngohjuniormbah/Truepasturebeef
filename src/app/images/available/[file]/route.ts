@@ -5,47 +5,33 @@ import catalog from '../../../../../public/images/available/catalog.json';
 export const dynamic = 'force-static';
 export const dynamicParams = false;
 const filename = (name: string) => name.toLowerCase().replaceAll(' ', '-') + '.webp';
+type Photo = { name: string; title?: string; pexels?: number };
+const photos: Photo[] = catalog.photos;
 export function generateStaticParams() {
-  return catalog.photos.map(photo => ({ file: filename(photo.name) }));
+  return photos.filter(p => p.pexels || p.title).map(p => ({ file: filename(p.name) }));
 }
 
-async function readImage(url: string, range?: string) {
-  const headers: Record<string, string> = { 'User-Agent': 'TruePastureBeefCatalog/1.0 (https://www.truepasturebeef.org/contact)' };
-  if (range) headers.Range = range;
-  const response = await fetch(url, { headers, signal: AbortSignal.timeout(25000) });
-  if (!response.ok) throw new Error('Image source returned HTTP ' + response.status);
-  return { buffer: Buffer.from(await response.arrayBuffer()), partial: response.status === 206 };
+function sources(photo: Photo): string[] {
+  if (photo.pexels) return ['https://images.pexels.com/photos/' + photo.pexels + '/pexels-photo-' + photo.pexels + '.jpeg?auto=compress&cs=tinysrgb&w=1400'];
+  const title = photo.title!.replaceAll(' ', '_');
+  const hash = createHash('md5').update(title).digest('hex');
+  const path = hash[0] + '/' + hash.slice(0, 2) + '/' + encodeURIComponent(title);
+  const base = 'https://upload.wikimedia.org/wikipedia/commons/';
+  return [base + 'thumb/' + path + '/960px-' + encodeURIComponent(title), base + path];
 }
 
 export async function GET(_request: Request, context: { params: Promise<{ file: string }> }) {
   const { file } = await context.params;
-  const photo = catalog.photos.find(cut => filename(cut.name) === file);
+  const photo = photos.find(p => filename(p.name) === file && (p.pexels || p.title));
   if (!photo) return new Response(null, { status: 404 });
-  let data: Buffer;
-  if (photo.title) {
-    const title = photo.title.replaceAll(' ', '_');
-    const hash = createHash('md5').update(title).digest('hex');
-    const path = hash[0] + '/' + hash.slice(0, 2) + '/' + encodeURIComponent(title);
-    const base = 'https://upload.wikimedia.org/wikipedia/commons/';
-    const original = base + path;
+  const urls = sources(photo);
+  for (const url of urls) {
     try {
-      data = (await readImage(base + 'thumb/' + path + '/960px-' + encodeURIComponent(title))).buffer;
-    } catch {
-      try { data = (await readImage(original)).buffer; }
-      catch { return Response.redirect(original, 307); }
-    }
-  } else {
-    // The guide stores these photographs as standalone JPEG streams.
-    const start = photo.start!;
-    const end = start + photo.length!;
-    const result = await readImage(catalog.guide, 'bytes=' + start + '-' + (end - 1));
-    data = result.partial ? result.buffer : result.buffer.subarray(start, end);
+      const res = await fetch(url, { signal: AbortSignal.timeout(15000) });
+      if (!res.ok) continue;
+      const webp = await sharp(Buffer.from(await res.arrayBuffer())).rotate().resize({ width: 1400, height: 1500, fit: 'inside', withoutEnlargement: true }).webp({ quality: 85 }).toBuffer();
+      return new Response(new Uint8Array(webp), { headers: { 'Content-Type': 'image/webp', 'Cache-Control': 'public, max-age=86400' } });
+    } catch { continue; }
   }
-  const image = sharp(data);
-  if (photo.crop) {
-    const [left, top, width, height] = photo.crop;
-    image.extract({ left, top, width, height });
-  }
-  const webp = await image.resize({ width: 900, height: 800, fit: 'inside', withoutEnlargement: true }).webp({ quality: 83 }).toBuffer();
-  return new Response(new Uint8Array(webp), { headers: { 'Content-Type': 'image/webp', 'Cache-Control': 'public, max-age=86400' } });
+  return Response.redirect(urls[urls.length - 1], 307);
 }
