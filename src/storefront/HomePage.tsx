@@ -170,8 +170,8 @@ export function HomePage() {
           <div className="lg:col-span-5">
             <div className="relative w-full h-full min-h-[320px] bg-[#F7F7F7] rounded-[4px] overflow-hidden">
               <Image
-                src="/images/ranch_butcher_craft_1796357061550.webp"
-                alt="Master butcher inspecting 35-day dry-aged American beef primal cuts"
+                src="/images/available/butcher-at-work.webp"
+                alt="Hands carving a steak on a wooden board"
                 fill
                 sizes="(max-width: 1024px) 100vw, 42vw"
                 className="w-full h-full object-cover"
