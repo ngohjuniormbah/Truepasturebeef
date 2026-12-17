@@ -29,7 +29,7 @@ The admin catalog request seeds the products table from `src/data/seedProducts.t
 
 ## SEO and Supabase egress
 
-The storefront has page metadata, canonical URLs, `robots.txt`, a sitemap that includes catalog products, and server-rendered product pages with Product structured data. The public catalog and review responses use a 5-minute shared cache with stale-while-revalidate, and product image variants are cached for 30 days. New storefront data can therefore take up to 5 minutes to appear for visitors.
+The storefront has page metadata, canonical URLs, `robots.txt`, a sitemap that includes catalog products, and server-rendered product pages with Product structured data. The public catalog and review responses use a 5-minute shared cache with a brief stale-while-revalidate window, and product image variants are cached for 30 days. Product and review changes should reach visitors within a few minutes.
 
 Caching lowers Supabase egress, but no application can guarantee zero egress: database reads, uncached image requests, order submissions, and admin activity still transfer data. Supabase Free currently includes 5 GB uncached and 5 GB cached egress per organization per month; check the Supabase usage dashboard to monitor actual usage. Product image uploads use long-lived cache headers and the storefront serves optimized Next.js image variants.
 

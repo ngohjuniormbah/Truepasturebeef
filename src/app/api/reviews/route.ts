@@ -5,7 +5,7 @@ import type { Review } from '../../../types/store';
 
 export const revalidate = 300;
 
-const publicCache = { 'Cache-Control': 'public, s-maxage=300, stale-while-revalidate=3600' };
+const publicCache = { 'Cache-Control': 'public, s-maxage=300, stale-while-revalidate=300' };
 
 function mapReview(row: Record<string, unknown>): Review {
   return { id: String(row.id), author: String(row.author), rating: Number(row.rating), quote: String(row.quote), status: row.status as Review['status'] };
