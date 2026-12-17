@@ -1,6 +1,8 @@
 'use client';
 
 import Image from 'next/image';
+import Link from 'next/link';
+import type { Route } from 'next';
 import { useState } from 'react';
 import { useStore } from '../context/StoreContext';
 import { formatCurrency } from '../lib/format';
@@ -75,13 +77,12 @@ export function ProductCard({ product, onSelect }: ProductCardProps) {
           </span>
 
           <div className="flex items-center gap-2 shrink-0">
-            <button
-              type="button"
-              onClick={() => onSelect(product)}
+            <Link
+              href={`/shop/${product.slug}` as Route}
               className="px-3.5 py-2 text-xs font-semibold bg-[#F4F4F5] text-[#0A0A0A] hover:bg-[#E4E4E7] rounded-full whitespace-nowrap shrink-0"
             >
               Details
-            </button>
+            </Link>
             <button
               type="button"
               disabled={!available}

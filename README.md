@@ -25,7 +25,13 @@ Import this GitHub repository in Vercel and keep the detected Next.js defaults. 
 
 The service-role key is used only by server route handlers. Orders are validated on the server and their prices are recalculated from the catalog; the browser cannot write directly to the database. Tables have Row Level Security enabled: the anon key can read catalog products and published reviews, while customer and admin data remains server-only. Requests are rate limited through a database function.
 
-The first catalog and review request seeds the Supabase tables from `src/data/seedProducts.ts` and `src/data/seedReviews.ts`. The storefront then reads the managed catalog and published reviews from Supabase. The site does not charge a payment method online. The customer selects a preferred payment method, then the team confirms the order and payment with them.
+The admin catalog request seeds the products table from `src/data/seedProducts.ts` when needed. Public catalog and review routes are read-only; if the database has no records, the storefront uses the bundled seed data. The site does not charge a payment method online. The customer selects a preferred payment method, then the team confirms the order and payment with them.
+
+## SEO and Supabase egress
+
+The storefront has page metadata, canonical URLs, `robots.txt`, a sitemap that includes catalog products, and server-rendered product pages with Product structured data. The public catalog and review responses use a 5-minute shared cache with stale-while-revalidate, and product image variants are cached for 30 days. New storefront data can therefore take up to 5 minutes to appear for visitors.
+
+Caching lowers Supabase egress, but no application can guarantee zero egress: database reads, uncached image requests, order submissions, and admin activity still transfer data. Supabase Free currently includes 5 GB uncached and 5 GB cached egress per organization per month; check the Supabase usage dashboard to monitor actual usage. Product image uploads use long-lived cache headers and the storefront serves optimized Next.js image variants.
 
 ## Admin dashboard
 

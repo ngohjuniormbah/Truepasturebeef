@@ -46,7 +46,9 @@ function isCartItemList(value: unknown): value is CartItem[] {
 export function StoreProvider({ children }: { children: ReactNode }) {
   const [products, setProducts] = useState<Product[]>(SEED_PRODUCTS);
   const [reviews, setReviews] = useState<Review[]>(SEED_REVIEWS);
-  const [catalogLoading, setCatalogLoading] = useState(true);
+  // Render seeded cards in the initial HTML so crawlers and no-JS visitors see
+  // product content before the live catalog request completes.
+  const [catalogLoading, setCatalogLoading] = useState(false);
   const [cart, setCart] = useState<CartItem[]>([]);
   const [cartHydrated, setCartHydrated] = useState(false);
   const [isCartOpen, setIsCartOpen] = useState(false);
@@ -54,8 +56,8 @@ export function StoreProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     let active = true;
     void Promise.all([
-      fetch('/api/catalog', { cache: 'no-store' }).then((response) => response.ok ? response.json() : null),
-      fetch('/api/reviews', { cache: 'no-store' }).then((response) => response.ok ? response.json() : null),
+      fetch('/api/catalog').then((response) => response.ok ? response.json() : null),
+      fetch('/api/reviews').then((response) => response.ok ? response.json() : null),
     ]).then(([catalogData, reviewData]) => {
       if (!active) return;
       if (Array.isArray(catalogData)) setProducts(catalogData as Product[]);
