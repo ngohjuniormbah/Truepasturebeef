@@ -2,8 +2,7 @@
 
 import Image from 'next/image';
 import { useEffect, useState, type FormEvent } from 'react';
-import { FREE_SHIPPING_THRESHOLD_CENTS, useStore } from '../context/StoreContext';
-import { formatCurrency } from '../lib/format';
+import { useStore } from '../context/StoreContext';
 import { PaymentMethod } from '../types/store';
 
 const PAYMENT_METHODS: PaymentMethod[] = ['CashApp', 'Apple Pay', 'Zelle', 'Chime'];
@@ -23,9 +22,6 @@ export function CartDrawer() {
     updateCartQuantity,
     removeFromCart,
     clearCart,
-    subtotalCents,
-    shippingCents,
-    totalCents,
   } = useStore();
 
   const [checkoutStep, setCheckoutStep] = useState<'bag' | 'shipping' | 'confirmed'>('bag');
@@ -53,10 +49,6 @@ export function CartDrawer() {
 
   if (!isCartOpen) return null;
 
-  const remainingForFreeShipping = Math.max(
-    0,
-    FREE_SHIPPING_THRESHOLD_CENTS - subtotalCents
-  );
 
   const handleClose = () => {
     setIsCartOpen(false);
@@ -163,7 +155,7 @@ export function CartDrawer() {
                 Order #{confirmedOrderNumber} Received
               </h3>
               <p className="text-sm text-[#52525B] leading-relaxed">
-                Thank you for ordering from TruePastureBeefs. Our team will contact you to confirm availability, shipping, and payment for delivery to{' '}
+                Thank you for ordering from TruePastureBeefs. Our team will contact you to confirm pricing, shipping, and payment for delivery to{' '}
                 <span className="text-[#0A0A0A] font-medium">
                   {city}, {stateCode} {zipCode}
                 </span>
@@ -191,7 +183,7 @@ export function CartDrawer() {
             <div className="py-16 text-center space-y-4">
               <p className="font-display text-xl font-bold">Your bag is empty.</p>
               <p className="text-sm text-[#52525B] max-w-xs mx-auto">
-                Add dry-aged steaks, coarse ground beef, or pasture boxes to begin your cold-chain order.
+                Choose beef or chicken cuts to start your order.
               </p>
               <button
                 type="button"
@@ -203,21 +195,6 @@ export function CartDrawer() {
             </div>
           ) : checkoutStep === 'bag' ? (
             <div className="space-y-6">
-              <div className="bg-[#F7F7F7] px-4 py-3 text-xs text-[#0A0A0A]">
-                {remainingForFreeShipping > 0 ? (
-                  <span>
-                    Add{' '}
-                    <strong className="tabular-nums text-[#D4381E]">
-                      {formatCurrency(remainingForFreeShipping)}
-                    </strong>{' '}
-                    more for free 2-day cold shipping across the USA.
-                  </span>
-                ) : (
-                  <span className="font-semibold text-[#0A0A0A]">
-                    Unlocked: Free 2-day insulated dry-ice shipping across the contiguous USA.
-                  </span>
-                )}
-              </div>
 
               <ul className="divide-y divide-[#E5E5E5]">
                 {cart.map(({ product, quantity }) => (
@@ -235,12 +212,9 @@ export function CartDrawer() {
                         <p className="text-sm font-semibold text-[#0A0A0A] leading-snug">
                           {product.name}
                         </p>
-                        <span className="text-sm font-semibold tabular-nums shrink-0">
-                          {formatCurrency(product.priceCents * quantity)}
-                        </span>
                       </div>
                       <p className="text-xs text-[#52525B] mt-0.5 mb-3">
-                        {product.weightLabel} &middot; {formatCurrency(product.priceCents)} each
+                        {product.category}
                       </p>
                       <div className="flex items-center justify-between">
                         <div className="flex items-center bg-[#F4F4F5] rounded-full">
@@ -452,22 +426,9 @@ export function CartDrawer() {
 
         {cart.length > 0 && checkoutStep !== 'confirmed' && (
           <div className="px-6 py-5 border-t border-[#E5E5E5] bg-white space-y-3">
-            <div className="space-y-1.5 text-sm">
-              <div className="flex justify-between text-[#52525B]">
-                <span>Subtotal</span>
-                <span className="tabular-nums">{formatCurrency(subtotalCents)}</span>
-              </div>
-              <div className="flex justify-between text-[#52525B]">
-                <span>Insulated Dry-Ice Shipping</span>
-                <span className="tabular-nums">
-                  {shippingCents === 0 ? 'Free' : formatCurrency(shippingCents)}
-                </span>
-              </div>
-              <div className="flex justify-between text-base font-bold text-[#0A0A0A] pt-2 border-t border-[#F0F0F0]">
-                <span>Total</span>
-                <span className="tabular-nums">{formatCurrency(totalCents)}</span>
-              </div>
-            </div>
+            <p className="text-sm leading-relaxed text-[#52525B]">
+              After you place your order, our team will contact you with product prices and delivery costs for your approval.
+            </p>
 
             {checkoutStep === 'bag' ? (
               <button
@@ -492,7 +453,7 @@ export function CartDrawer() {
                   disabled={submitting || !orderServiceReady}
                   className="flex-1 py-3 px-5 text-sm font-semibold bg-[#D4381E] text-white hover:bg-[#B82E17] rounded-full disabled:opacity-60"
                 >
-                  {submitting ? 'Submitting Order...' : 'Place Cold-Chain Order'}
+                  {submitting ? 'Submitting Order...' : 'Place order'}
                 </button>
               </div>
             )}

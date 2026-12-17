@@ -4,9 +4,7 @@ import Link from 'next/link';
 import { cache } from 'react';
 import { notFound } from 'next/navigation';
 import { SEED_PRODUCTS } from '../../../data/seedProducts';
-import { formatCurrency } from '../../../lib/format';
-import { productFromRow } from '../../../lib/catalog-data';
-import { getSupabasePublic } from '../../../lib/supabase-server';
+import { storefrontCatalog } from '../../../lib/catalog-data';
 import type { Product } from '../../../types/store';
 import { ProductActions } from './ProductActions';
 
@@ -14,17 +12,8 @@ const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://truepasturebeefs.co
 export const revalidate = 300;
 
 const getProduct = cache(async (slug: string): Promise<Product | null> => {
-  const supabase = getSupabasePublic();
-  if (!supabase) return SEED_PRODUCTS.find((product) => product.slug === slug) ?? null;
-
-  try {
-    const { data, error } = await supabase.from('products').select('*').eq('slug', slug).maybeSingle();
-    if (error) throw error;
-    if (data) return productFromRow(data as Record<string, unknown>);
-  } catch {
-    return SEED_PRODUCTS.find((product) => product.slug === slug) ?? null;
-  }
-  return null;
+  const products = await storefrontCatalog();
+  return products.find((product) => product.slug === slug) ?? null;
 });
 
 export async function generateStaticParams() {
@@ -68,8 +57,6 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
     offers: {
       '@type': 'Offer',
       url: productUrl,
-      priceCurrency: 'USD',
-      price: (product.priceCents / 100).toFixed(2),
       availability: product.inStock && product.stock > 0 ? 'https://schema.org/InStock' : 'https://schema.org/OutOfStock',
       itemCondition: 'https://schema.org/NewCondition',
     },
@@ -85,19 +72,16 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
           <span aria-current="page" className="text-[#0A0A0A]">{product.name}</span>
         </nav>
         <div className="grid gap-10 md:grid-cols-2 md:items-start">
-          <div className="relative aspect-square overflow-hidden rounded border border-[#E5E5E5] bg-[#F7F7F7]">
+          <div className="relative aspect-[4/3] overflow-hidden rounded border border-[#E5E5E5] bg-[#F7F7F7]">
             <Image src={product.imageUrl} alt={`${product.name} — ${product.cutType}`} fill priority sizes="(max-width: 768px) 100vw, 50vw" className="object-cover" />
           </div>
           <div className="py-2">
-            <p className="mb-3 text-xs font-semibold uppercase tracking-[0.16em] text-[#8A4B2B]">{product.category} · {product.ranchOrigin}</p>
+            <p className="mb-3 text-xs font-semibold uppercase tracking-[0.16em] text-[#8A4B2B]">{product.category}</p>
             <h1 className="font-display text-3xl font-bold leading-tight text-[#0A0A0A] sm:text-4xl">{product.name}</h1>
-            <p className="mt-3 text-sm text-[#52525B]">{product.weightLabel}{product.agingDays > 0 ? ` · ${product.agingDays}-day dry-aged` : ''}</p>
-            <p className="mt-5 text-2xl font-bold text-[#0A0A0A]">{formatCurrency(product.priceCents)}</p>
             <p className="mt-5 leading-relaxed text-[#3F3F46]">{product.description}</p>
             <ProductActions product={product} />
             <dl className="mt-9 grid gap-4 border-t border-[#E5E5E5] pt-6 text-sm sm:grid-cols-2">
-              <div><dt className="font-semibold text-[#0A0A0A]">Ranch origin</dt><dd className="mt-1 text-[#52525B]">{product.ranchOrigin}</dd></div>
-              <div><dt className="font-semibold text-[#0A0A0A]">Availability</dt><dd className="mt-1 text-[#52525B]">{product.inStock && product.stock > 0 ? 'In stock' : 'Currently sold out'}</dd></div>
+              <div><dt className="font-semibold text-[#0A0A0A]">Availability</dt><dd className="mt-1 text-[#52525B]">{product.inStock && product.stock > 0 ? 'Available' : 'Currently sold out'}</dd></div>
             </dl>
             <div className="mt-7 border-t border-[#E5E5E5] pt-6">
               <h2 className="font-semibold text-[#0A0A0A]">Butcher preparation guide</h2>

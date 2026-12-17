@@ -5,7 +5,6 @@ import Link from 'next/link';
 import type { Route } from 'next';
 import { useState } from 'react';
 import { useStore } from '../context/StoreContext';
-import { formatCurrency } from '../lib/format';
 import { Product } from '../types/store';
 
 interface ProductCardProps {
@@ -29,7 +28,7 @@ export function ProductCard({ product, onSelect }: ProductCardProps) {
         {!imgFailed && product.imageUrl ? (
           <Image
             src={product.imageUrl}
-            alt={`${product.name} — ${product.cutType} from ${product.ranchOrigin}`}
+            alt={product.name}
             fill
             sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
             onError={() => setImgFailed(true)}
@@ -59,23 +58,17 @@ export function ProductCard({ product, onSelect }: ProductCardProps) {
                 {product.name}
               </button>
             </h3>
-            {!available && (
-              <span className="text-xs font-semibold text-[#D4381E] shrink-0">
-                Sold Out
-              </span>
-            )}
+            <span className={available ? 'rounded-full bg-green-50 px-2 py-1 text-xs font-semibold text-green-800' : 'text-xs text-gray-600'}>
+              {available ? 'Available' : 'Sold out'}
+            </span>
           </div>
 
           <p className="text-xs text-[#52525B] leading-relaxed line-clamp-2">
-            {product.weightLabel} &middot; {product.shortDescription}
+            {product.shortDescription}
           </p>
         </div>
 
         <div className="pt-3 border-t border-[#F0F0F0] flex items-center justify-between gap-3">
-          <span className="text-base font-semibold text-[#0A0A0A] tabular-nums">
-            {formatCurrency(product.priceCents)}
-          </span>
-
           <div className="flex items-center gap-2 shrink-0">
             <Link
               href={`/shop/${product.slug}` as Route}

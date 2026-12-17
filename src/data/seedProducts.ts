@@ -1,268 +1,142 @@
-import { Product, ProductInput } from '../types/store';
+import type { Product } from '../types/store';
 
-export const PRODUCT_IMAGE_PRESETS = [
+const cuts = [
   {
-    label: 'Bone-In Ribeye',
-    url: '/images/cut_ribeye_steak_1796357058047.webp',
+    "slug": "whole-chicken",
+    "name": "Whole Chicken",
+    "shortDescription": "A whole bird for roasting or breaking down into individual portions.",
+    "cookingGuide": "Roast whole with lemon and herbs, then use the bones for stock.",
+    "category": "Pasture Chicken",
+    "featured": true
   },
   {
-    label: 'Filet Mignon Medallions',
-    url: '/images/cut_filet_mignon_1796357058721.webp',
+    "slug": "chicken-feet",
+    "name": "Chicken Feet",
+    "shortDescription": "Skin-on feet for full-bodied broths and stocks.",
+    "cookingGuide": "Simmer gently with aromatics, then strain the broth.",
+    "category": "Pasture Chicken",
+    "featured": false
   },
   {
-    label: 'New York Strip Pair',
-    url: '/images/cut_ny_strip_1796357059903.webp',
+    "slug": "chicken-leg-quarters",
+    "name": "Chicken Leg Quarters",
+    "shortDescription": "The thigh and drumstick together in one skin-on cut.",
+    "cookingGuide": "Roast skin-side up or braise with onions and herbs.",
+    "category": "Pasture Chicken",
+    "featured": false
   },
   {
-    label: 'Ground Beef & Brisket',
-    url: '/images/cut_ground_beef_brisket_1796357059325.webp',
+    "slug": "chicken-breasts",
+    "name": "Chicken Breasts",
+    "shortDescription": "Boneless, skinless breast fillets with a mild flavor.",
+    "cookingGuide": "Slice across the grain for stir-fries or sear whole fillets.",
+    "category": "Pasture Chicken",
+    "featured": true
   },
   {
-    label: 'Dry-Aging Butcher Room',
-    url: '/images/ranch_butcher_craft_1796357061550.webp',
+    "slug": "mixed-chicken-cuts",
+    "name": "Mixed Chicken Cuts",
+    "shortDescription": "An assortment of chicken pieces for a tray roast or stew.",
+    "cookingGuide": "Arrange pieces by size and remove each as it finishes cooking.",
+    "category": "Pasture Chicken",
+    "featured": false
   },
   {
-    label: 'Pasture Chicken Breasts',
-    url: '/images/cut_chicken_breasts_1797333171970.webp',
+    "slug": "chicken-drumsticks",
+    "name": "Chicken Drumsticks",
+    "shortDescription": "Individual bone-in drumsticks with the skin on.",
+    "cookingGuide": "Season all sides, then roast on a rack or grill over indirect heat.",
+    "category": "Pasture Chicken",
+    "featured": false
   },
   {
-    label: 'Heritage Whole Roasting Chicken',
-    url: '/images/cut_whole_chicken_1797333168964.webp',
+    "slug": "chicken-wings",
+    "name": "Chicken Wings",
+    "shortDescription": "Whole wings with skin for roasting or grilling.",
+    "cookingGuide": "Separate at the joints if desired, pat dry and season before roasting.",
+    "category": "Pasture Chicken",
+    "featured": true
   },
-];
+  {
+    "slug": "chicken-gizzards",
+    "name": "Chicken Gizzards",
+    "shortDescription": "Firm, meaty giblets for braises, gravies and frying.",
+    "cookingGuide": "Braise until tender before browning in a skillet.",
+    "category": "Pasture Chicken",
+    "featured": false
+  },
+  {
+    "slug": "bone-in-beef-steaks",
+    "name": "Bone-In Beef Steaks",
+    "shortDescription": "Broad steaks cut across the bone, with a visible marrow center.",
+    "cookingGuide": "Brown both sides and braise gently with stock and aromatics.",
+    "category": "Steaks",
+    "featured": false
+  },
+  {
+    "slug": "cross-cut-beef-ribs",
+    "name": "Cross-Cut Beef Ribs",
+    "shortDescription": "Meaty strips of beef rib cut across several bones.",
+    "cookingGuide": "Braise with broth until tender and finish under the grill.",
+    "category": "Roasts & Brisket",
+    "featured": true
+  },
+  {
+    "slug": "beef-chunks",
+    "name": "Beef Chunks",
+    "shortDescription": "Rustic pieces of beef for slow-cooked dishes.",
+    "cookingGuide": "Brown in batches before adding stock and simmering gently.",
+    "category": "Roasts & Brisket",
+    "featured": false
+  },
+  {
+    "slug": "diced-beef",
+    "name": "Diced Beef",
+    "shortDescription": "Small cubes of beef for stews, curries and pot pies.",
+    "cookingGuide": "Sear the cubes in batches so they brown evenly.",
+    "category": "Roasts & Brisket",
+    "featured": false
+  },
+  {
+    "slug": "strip-steaks",
+    "name": "Strip Steaks",
+    "shortDescription": "Boneless steaks with a narrow fat edge and a fine grain.",
+    "cookingGuide": "Sear the fat edge first, then brown each side and rest before slicing.",
+    "category": "Steaks",
+    "featured": true
+  },
+  {
+    "slug": "bone-in-ribeye-steaks",
+    "name": "Bone-In Ribeye Steaks",
+    "shortDescription": "Thick, marbled steaks with the rib bone attached.",
+    "cookingGuide": "Start over indirect heat and finish with a hot sear.",
+    "category": "Steaks",
+    "featured": false
+  },
+  {
+    "slug": "boneless-ribeye-steaks",
+    "name": "Boneless Ribeye Steaks",
+    "shortDescription": "Richly marbled ribeyes, cut into individual steaks.",
+    "cookingGuide": "Pat dry, season and sear in a heavy skillet.",
+    "category": "Steaks",
+    "featured": true
+  }
+] as const;
 
-export const SEED_PRODUCTS: Array<{ id: string } & ProductInput> = [
-  {
-    id: 'bone-in-ribeye-16oz',
-    slug: 'bone-in-ribeye-16oz',
-    name: '28-Day Dry-Aged Bone-In Ribeye',
-    category: 'Steaks',
-    cutType: 'Bone-In Ribeye',
-    weightOz: 16,
-    weightLabel: '16 oz (1 lb)',
-    priceCents: 3800,
-    stock: 42,
-    agingDays: 28,
-    ranchOrigin: 'Sandhills, Nebraska',
-    shortDescription: 'Marbled grass-fed Black Angus cut.',
-    description:
-      'Cut thick at 1.5 inches from the heart of the rib primal and dry-aged for 28 days on the bone. Pasture-raised on native Nebraska bluestem grasses for deep, mineral-rich flavor and tender cream-colored marbling.',
-    cookingGuide:
-      'Bring to room temperature for 35 minutes. Sear over cast iron or charcoal at 450°F for 4 minutes per side until internal temperature reaches 128°F for medium-rare, then rest 8 minutes.',
-    imageUrl: '/images/cut_ribeye_steak_1796357058047.webp',
-    featured: true,
-    inStock: true,
-  },
-  {
-    id: 'pasture-filet-mignon-2pk',
-    slug: 'pasture-filet-mignon-2pk',
-    name: 'Center-Cut Filet Mignon (2-Pack)',
-    category: 'Steaks',
-    cutType: 'Beef Tenderloin',
-    weightOz: 14,
-    weightLabel: '2 × 7 oz (14 oz)',
-    priceCents: 4900,
-    stock: 28,
-    agingDays: 21,
-    ranchOrigin: 'Gallatin Valley, Montana',
-    shortDescription: 'Butcher-tied center-cut tenderloin medallions.',
-    description:
-      'Hand-cut from the leanest, most prized center barrel of pasture-raised Montana tenderloin and tied with natural butcher twine for even roasting. Velvety texture with clean, delicate beef character.',
-    cookingGuide:
-      'Season generously with kosher salt and cracked pepper. Pan-sear in tallow or clarified butter 3 minutes per side, basting with thyme and garlic to 125°F internal.',
-    imageUrl: '/images/cut_filet_mignon_1796357058721.webp',
-    featured: true,
-    inStock: true,
-  },
-  {
-    id: 'new-york-strip-2pk',
-    slug: 'new-york-strip-2pk',
-    name: 'Dry-Aged New York Strip (2-Pack)',
-    category: 'Steaks',
-    cutType: 'Strip Loin',
-    weightOz: 24,
-    weightLabel: '2 × 12 oz (24 oz)',
-    priceCents: 4600,
-    stock: 36,
-    agingDays: 28,
-    ranchOrigin: 'Flint Hills, Kansas',
-    shortDescription: 'Steakhouse strip loins with crisp fat cap.',
-    description:
-      'Sourced from rotational prairie herds in the Kansas Flint Hills. Dry-aged four full weeks to concentrate savory depth while preserving a clean ivory fat rim that renders crisp on high heat.',
-    cookingGuide:
-      'Pat completely dry, render the fat cap upright for 90 seconds, then sear flat 3–4 minutes per side over screaming-hot cast iron.',
-    imageUrl: '/images/cut_ny_strip_1796357059903.webp',
-    featured: true,
-    inStock: true,
-  },
-  {
-    id: 'grass-fed-ground-beef-5lb',
-    slug: 'grass-fed-ground-beef-5lb',
-    name: '85/15 Pasture-Raised Ground Beef (5 lb)',
-    category: 'Ground & Burgers',
-    cutType: 'Coarse Ground Chuck & Brisket',
-    weightOz: 80,
-    weightLabel: '5 × 1 lb Packs',
-    priceCents: 4500,
-    stock: 85,
-    agingDays: 0,
-    ranchOrigin: 'Sandhills, Nebraska',
-    shortDescription: 'Coarse-ground chuck and brisket blend.',
-    description:
-      'Never blended from commodity trimmings. Each 1 lb vacuum pack comes from whole-muscle chuck and brisket cuts ground fresh once for superior texture, rich sear, and honest ranch flavor.',
-    cookingGuide:
-      'Form loose 6 oz patties without overworking. Sear on a hot griddle 3 minutes per side for crispy lacy edges and a juicy medium center.',
-    imageUrl: '/images/cut_ground_beef_brisket_1796357059325.webp',
-    featured: true,
-    inStock: true,
-  },
-  {
-    id: 'smokehouse-whole-brisket',
-    slug: 'smokehouse-whole-brisket',
-    name: 'Whole Packer Pasture Brisket',
-    category: 'Roasts & Brisket',
-    cutType: 'Whole Beef Brisket',
-    weightOz: 144,
-    weightLabel: '9 lb Average',
-    priceCents: 11800,
-    stock: 16,
-    agingDays: 14,
-    ranchOrigin: 'Panhandle, Texas',
-    shortDescription: 'Trimmed whole brisket for slow smoking.',
-    description:
-      'Raised across open Texas Panhandle grasslands and trimmed cleanly to a quarter-inch fat cap. Balanced point-to-flat marbling stays moist over 10-to-12 hour smoker sessions.',
-    cookingGuide:
-      'Season 1:1 with coarse black pepper and kosher salt. Smoke at 250°F over post oak until internal temperature hits 202°F and probes tender.',
-    imageUrl: '/images/cut_ground_beef_brisket_1796357059325.webp',
-    featured: false,
-    inStock: true,
-  },
-  {
-    id: 'boneless-ribeye-2pk',
-    slug: 'boneless-ribeye-2pk',
-    name: 'Grass-Finished Boneless Ribeye (2-Pack)',
-    category: 'Steaks',
-    cutType: 'Boneless Ribeye',
-    weightOz: 24,
-    weightLabel: '2 × 12 oz (24 oz)',
-    priceCents: 5200,
-    stock: 30,
-    agingDays: 28,
-    ranchOrigin: 'Gallatin Valley, Montana',
-    shortDescription: 'Rich ribeye eye with lush spinalis cap.',
-    description:
-      'Trimmed of excess tail fat so every ounce on your plate is pure, buttery ribeye eye and cap. Aged 28 days for steakhouse tenderness at home.',
-    cookingGuide:
-      'Reverse-sear in a 250°F oven until 115°F internal, then finish in smoking-hot cast iron for 60 seconds per side.',
-    imageUrl: '/images/cut_ribeye_steak_1796357058047.webp',
-    featured: false,
-    inStock: true,
-  },
-  {
-    id: 'ranch-steakhouse-box',
-    slug: 'ranch-steakhouse-box',
-    name: 'The American Steakhouse Box',
-    category: 'Pasture Boxes',
-    cutType: 'Curated Steak Assortment',
-    weightOz: 112,
-    weightLabel: '7 lb (8 Cuts)',
-    priceCents: 17900,
-    stock: 22,
-    agingDays: 28,
-    ranchOrigin: 'Nebraska & Montana Ranches',
-    shortDescription: 'Ribeyes, NY strips, filets, and ground beef.',
-    description:
-      'Our flagship freezer-ready assortment packed in recyclable insulated liners with dry ice. Ships free nationwide across all 48 contiguous states.',
-    cookingGuide:
-      'Thaw steaks overnight in the refrigerator on a rimmed plate before seasoning and high-heat searing.',
-    imageUrl: '/images/cut_ny_strip_1796357059903.webp',
-    featured: false,
-    inStock: true,
-  },
-  {
-    id: 'family-pasture-stockup-box',
-    slug: 'family-pasture-stockup-box',
-    name: 'Family Pasture Stock-Up Box',
-    category: 'Pasture Boxes',
-    cutType: 'Everyday Cuts & Steaks',
-    weightOz: 240,
-    weightLabel: '15 lb Assortment',
-    priceCents: 23500,
-    stock: 19,
-    agingDays: 21,
-    ranchOrigin: 'Flint Hills, Kansas',
-    shortDescription: 'Ground beef, NY strips, ribeyes, and chuck roast.',
-    description:
-      'Built for weekly family dinners and weekend grilling. Individually vacuum-sealed cuts last up to 12 months in a standard freezer with zero freezer burn.',
-    cookingGuide:
-      'Use ground packs for burgers or chili, sear steaks hot, and braise the chuck roast low for 3.5 hours in beef broth.',
-    imageUrl: '/images/cut_filet_mignon_1796357058721.webp',
-    featured: false,
-    inStock: true,
-  },
-  {
-    id: 'pasture-chicken-breasts-3lb',
-    slug: 'pasture-chicken-breasts-3lb',
-    name: 'Pasture-Raised Boneless Chicken Breasts',
-    category: 'Pasture Chicken',
-    cutType: 'Boneless Skinless Breasts',
-    weightOz: 48,
-    weightLabel: '3 lb (3 × 1 lb Packs)',
-    priceCents: 3400,
-    stock: 54,
-    agingDays: 0,
-    ranchOrigin: 'Ozark Pastures, Missouri',
-    shortDescription: 'Air-chilled boneless chicken breasts from open pasture.',
-    description:
-      'Raised outdoors on fresh clover, native grasses, and non-GMO feed with zero cages and zero antibiotics. Air-chilled rather than water-soaked so every breast pan-sears crisp without excess moisture.',
-    cookingGuide:
-      'Pat dry, season with kosher salt and rosemary, and sear over medium-high heat in olive oil or butter for 5 to 6 minutes per side until 165°F internal.',
-    imageUrl: '/images/cut_chicken_breasts_1797333171970.webp',
-    featured: true,
-    inStock: true,
-  },
-  {
-    id: 'heritage-whole-chicken-4lb',
-    slug: 'heritage-whole-chicken-4lb',
-    name: 'Heritage Pasture-Raised Whole Chicken',
-    category: 'Pasture Chicken',
-    cutType: 'Whole Roasting Chicken',
-    weightOz: 64,
-    weightLabel: '4 lb Average',
-    priceCents: 2800,
-    stock: 38,
-    agingDays: 0,
-    ranchOrigin: 'Ozark Pastures, Missouri',
-    shortDescription: 'Air-chilled whole roasting bird ready for the oven.',
-    description:
-      'Slow-grown heritage poultry raised on rotational American pastures for rich dark meat, golden skin, and savory bone broth after dinner.',
-    cookingGuide:
-      'Truss and rub skin with kosher salt and softened butter. Roast at 425°F for 60 to 70 minutes until thigh reaches 170°F, then rest 15 minutes.',
-    imageUrl: '/images/cut_whole_chicken_1797333168964.webp',
-    featured: true,
-    inStock: true,
-  },
-  {
-    id: 'pasture-chicken-thighs-3lb',
-    slug: 'pasture-chicken-thighs-3lb',
-    name: 'Air-Chilled Pasture Chicken Thighs',
-    category: 'Pasture Chicken',
-    cutType: 'Bone-In Skin-On Thighs',
-    weightOz: 48,
-    weightLabel: '3 lb (3 × 1 lb Packs)',
-    priceCents: 2900,
-    stock: 46,
-    agingDays: 0,
-    ranchOrigin: 'Shenandoah Valley, Virginia',
-    shortDescription: 'Juicy pasture-raised chicken thighs for grill or skillet.',
-    description:
-      'Deeply flavorful dark-meat thighs from open-pasture flocks. Crisp skin renders cleanly on cast iron or charcoal.',
-    cookingGuide:
-      'Place skin-side down in a cold cast-iron skillet, heat to medium, and render 12 minutes before flipping to finish 6 minutes until crispy.',
-    imageUrl: '/images/cut_chicken_breasts_1797333171970.webp',
-    featured: false,
-    inStock: true,
-  },
-];
+export const SEED_PRODUCTS: Product[] = cuts.map((cut) => ({
+  ...cut,
+  id: 'catalog-' + cut.slug,
+  imageUrl: '/images/cuts/' + cut.slug + '.webp',
+  description: cut.shortDescription,
+  cutType: cut.name,
+  weightLabel: 'Size confirmed with your quote',
+  weightOz: 1, // Legacy database requires a positive number. Quoted sizes are set after checkout.
+  priceCents: 0,
+  stock: 25, // Maximum request quantity per cut.
+  inStock: true,
+  ranchOrigin: 'Confirmed with your order',
+  agingDays: 0,
+}));
 
-export const INITIAL_FALLBACK_PRODUCTS: Product[] = SEED_PRODUCTS;
+export const PRODUCT_IMAGE_PRESETS = SEED_PRODUCTS.map(({ name, imageUrl }) => ({ label: name, url: imageUrl }));
+export const INITIAL_FALLBACK_PRODUCTS = SEED_PRODUCTS;

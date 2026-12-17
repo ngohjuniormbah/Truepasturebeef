@@ -48,7 +48,6 @@ export function HomePage() {
         name: 'TruePastureBeefs',
         description:
           'Online butcher shop selling 100% grass-fed American beef, dry-aged steaks, and pasture-raised chicken shipped cold nationwide across the USA.',
-        priceRange: '$$',
         areaServed: 'US',
         aggregateRating: {
           '@type': 'AggregateRating',
@@ -85,8 +84,8 @@ export function HomePage() {
       <section className="border-b border-[#E5E5E5] bg-white">
         <div className="relative overflow-hidden bg-[#1A0604]">
           <Image
-            src="/images/hero_dark_steak_bg_1796392054905.webp"
-            alt="Richly marbled grass-fed ribeye and strip steaks on dark slate"
+            src="/images/cuts/strip-steaks.webp"
+            alt="Strip steaks arranged on a wooden board"
             fill
             priority
             sizes="100vw"
@@ -128,7 +127,7 @@ export function HomePage() {
               Every beef and steak cut from TruePastureBeefs is 100% grass-finished on open American grasslands with zero grain, zero feedlots, and zero added hormones, while our pasture-raised chickens forage freely outdoors. Beef primal cuts are 28-day dry-aged on the bone and poultry is air-chilled for clean tenderness and natural flavor.
             </p>
             <p className="text-sm text-[#3F3F46] leading-relaxed">
-              All harvests take place in USDA-inspected facilities across traceable single-ranch lots from verified U.S. beef herds and heritage poultry pastures. Orders over $175 ship free via 2-day insulated dry-ice transit to all 48 contiguous states.
+              All harvests take place in USDA-inspected facilities across traceable single-ranch lots from verified U.S. beef herds and heritage poultry pastures.
             </p>
           </div>
         </div>
@@ -170,8 +169,8 @@ export function HomePage() {
           <div className="lg:col-span-5">
             <div className="relative w-full h-full min-h-[320px] bg-[#F7F7F7] rounded-[4px] overflow-hidden">
               <Image
-                src="/images/available/butcher-at-work.webp"
-                alt="Hands carving a steak on a wooden board"
+                src="/images/cuts/boneless-ribeye-steaks.webp"
+                alt="Boneless ribeye steaks beside a butcher’s knife"
                 fill
                 sizes="(max-width: 1024px) 100vw, 42vw"
                 className="w-full h-full object-cover"
@@ -188,7 +187,7 @@ export function HomePage() {
                 TruePastureBeefs sells 100% grass-fed American beef, dry-aged steaks, and pasture-raised chicken directly from partner family farms to households and independent kitchens across the United States. You can order individual ribeyes, strips, ground beef, chicken breasts, or whole roasting birds by exact weight with zero mandatory subscriptions.
               </p>
               <p className="text-base sm:text-lg text-[#3F3F46] leading-relaxed">
-                Every beef and poultry cut is hand-trimmed in USDA-inspected facilities, individually vacuum-sealed, and flash-frozen at peak quality. We pack each shipment in recyclable insulated liners with dry ice and dispatch Monday through Wednesday for reliable 2-day delivery across all 48 contiguous states—with free shipping on orders over $175.
+                Every beef and poultry cut is hand-trimmed in USDA-inspected facilities, individually vacuum-sealed, and flash-frozen at peak quality. We pack each shipment in recyclable insulated liners with dry ice and dispatch Monday through Wednesday for reliable 2-day delivery across all 48 contiguous states.
               </p>
               <p className="text-base sm:text-lg text-[#3F3F46] leading-relaxed">
                 For restaurants, butcher partners, and families seeking whole-cut beef or bulk pasture chicken allocations, our fulfillment desk arranges direct lot reservations with clear per-pound pricing from harvest to doorstep arrival.

@@ -48,29 +48,27 @@ export function productToRow(product: ProductInput & { id?: string }) {
 }
 
 export async function loadCatalog(supabase: NonNullable<ReturnType<typeof import('./supabase-server').getSupabaseAdmin>>) {
-  let { data, error } = await supabase.from('products').select('*').order('created_at', { ascending: false });
-  if (error) throw error;
-
-  const { data: seedMarker, error: markerError } = await supabase
-    .from('store_settings')
-    .select('key')
-    .eq('key', 'catalog_seeded')
-    .maybeSingle();
-  if (markerError) throw markerError;
-
-  if (!seedMarker) {
-    if (!data?.length) {
-      const { error: seedError } = await supabase
-        .from('products')
-        .upsert(SEED_PRODUCTS.map((product) => productToRow(product)), { onConflict: 'id' });
-      if (seedError) throw seedError;
-      ({ data, error } = await supabase.from('products').select('*').order('created_at', { ascending: false }));
-      if (error) throw error;
-    }
-    const { error: markerWriteError } = await supabase
-      .from('store_settings')
-      .upsert({ key: 'catalog_seeded', value: 'true' }, { onConflict: 'key' });
-    if (markerWriteError) throw markerWriteError;
+  const key = 'supplied_photo_catalog_v1';
+  const { data: marker, error: readError } = await supabase.from('store_settings').select('key').eq('key', key).maybeSingle();
+  if (readError) throw readError;
+  if (!marker) {
+    const { error } = await supabase.from('products').upsert(SEED_PRODUCTS.map(productToRow), { onConflict: 'id', ignoreDuplicates: true });
+    if (error) throw error;
+    const { error: writeError } = await supabase.from('store_settings').upsert({ key, value: 'true' }, { onConflict: 'key' });
+    if (writeError) throw writeError;
   }
-  return (data ?? []).map((row) => productFromRow(row as ProductRow));
+  const { data, error } = await supabase.from('products').select('*').like('id', 'catalog-%').order('name');
+  if (error) throw error;
+  return (data ?? []).map(productFromRow);
+}
+
+export async function storefrontCatalog() {
+  const { getSupabaseAdmin } = await import('./supabase-server');
+  const supabase = getSupabaseAdmin();
+  if (!supabase) return SEED_PRODUCTS;
+  try {
+    return await loadCatalog(supabase);
+  } catch {
+    return SEED_PRODUCTS;
+  }
 }

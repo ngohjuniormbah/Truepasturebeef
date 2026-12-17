@@ -5,30 +5,20 @@ import { ProductCard } from '../components/ProductCard';
 import { ProductDetailModal } from '../components/ProductDetailModal';
 import { SeoHead } from '../components/SeoHead';
 import { useStore } from '../context/StoreContext';
-import { Product, ProductCategory } from '../types/store';
+import { Product } from '../types/store';
 
-const CATEGORIES: Array<'All Cuts' | ProductCategory> = [
-  'All Cuts',
-  'Steaks',
-  'Ground & Burgers',
-  'Roasts & Brisket',
-  'Pasture Chicken',
-  'Pasture Boxes',
-];
-
-type SortOption = 'featured' | 'price-asc' | 'price-desc';
+const CATEGORIES = ['All Cuts', 'Beef', 'Chicken'] as const;
 
 export function ShopPage() {
   const { products, catalogLoading } = useStore();
-  const [selectedCategory, setSelectedCategory] = useState<'All Cuts' | ProductCategory>('All Cuts');
+  const [selectedCategory, setSelectedCategory] = useState<typeof CATEGORIES[number]>('All Cuts');
   const [searchQuery, setSearchQuery] = useState('');
-  const [sortBy, setSortBy] = useState<SortOption>('featured');
   const [selectedProduct, setSelectedProduct] = useState<Product | null>(null);
 
   const filteredProducts = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
     const list = products.filter((p) => {
-      if (selectedCategory !== 'All Cuts' && p.category !== selectedCategory) {
+      if (selectedCategory !== 'All Cuts' && (p.category === 'Pasture Chicken' ? 'Chicken' : 'Beef') !== selectedCategory) {
         return false;
       }
       if (!q) return true;
@@ -40,14 +30,8 @@ export function ShopPage() {
       );
     });
 
-    if (sortBy === 'price-asc') {
-      return [...list].sort((a, b) => a.priceCents - b.priceCents);
-    }
-    if (sortBy === 'price-desc') {
-      return [...list].sort((a, b) => b.priceCents - a.priceCents);
-    }
     return [...list].sort((a, b) => Number(b.featured) - Number(a.featured));
-  }, [products, selectedCategory, searchQuery, sortBy]);
+  }, [products, selectedCategory, searchQuery]);
 
   const shopStructuredData = useMemo(
     () => ({
@@ -65,8 +49,6 @@ export function ShopPage() {
           brand: { '@type': 'Brand', name: 'TruePastureBeefs' },
           offers: {
             '@type': 'Offer',
-            priceCurrency: 'USD',
-            price: (product.priceCents / 100).toFixed(2),
             availability:
               product.inStock && product.stock > 0
                 ? 'https://schema.org/InStock'
@@ -94,7 +76,7 @@ export function ShopPage() {
               Shop Grass-Fed Beef, Steaks &amp; Pasture Chicken
             </h1>
             <p className="text-base text-[#52525B] leading-relaxed">
-              Every cut is USDA-inspected, vacuum-sealed, and shipped in dry-ice packaging across all 48 contiguous U.S. states, with free shipping over $175.
+              Choose your cuts and add them to your bag. We’ll contact you with pricing after you place your order.
             </p>
           </div>
 
@@ -125,20 +107,10 @@ export function ShopPage() {
                 type="search"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                placeholder="Search cut or ranch origin..."
-                aria-label="Search beef cuts"
+                placeholder="Search cuts…"
+                aria-label="Search beef and chicken cuts"
                 className="px-3.5 py-2 text-sm border border-[#D4D4D8] rounded-[4px] bg-white min-w-[220px]"
               />
-              <select
-                value={sortBy}
-                onChange={(e) => setSortBy(e.target.value as SortOption)}
-                aria-label="Sort beef cuts"
-                className="px-3.5 py-2 text-sm border border-[#D4D4D8] rounded-[4px] bg-white"
-              >
-                <option value="featured">Sort: Featured</option>
-                <option value="price-asc">Price: Low to High</option>
-                <option value="price-desc">Price: High to Low</option>
-              </select>
             </div>
           </div>
 

@@ -1,6 +1,5 @@
 import type { MetadataRoute } from 'next';
-import { SEED_PRODUCTS } from '../data/seedProducts';
-import { getSupabasePublic } from '../lib/supabase-server';
+import { storefrontCatalog } from '../lib/catalog-data';
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://truepasturebeefs.com';
 export const revalidate = 3600;
@@ -13,17 +12,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority: path === '' ? 1 : path === '/shop' ? 0.9 : 0.6,
   }));
 
-  let slugs = SEED_PRODUCTS.map(({ slug }) => slug);
-  const supabase = getSupabasePublic();
-  if (supabase) {
-    try {
-      const { data, error } = await supabase.from('products').select('slug');
-      if (error) throw error;
-      if (data?.length) slugs = data.map((row) => String(row.slug));
-    } catch {
-      // Keep the seeded sitemap available while the database is temporarily unreachable.
-    }
-  }
+  const slugs = (await storefrontCatalog()).map(({ slug }) => slug);
 
   return [
     ...pages,

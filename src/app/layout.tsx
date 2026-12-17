@@ -23,13 +23,13 @@ export const metadata: Metadata = {
     description:
       'Grass-fed American beef, dry-aged steaks, and pasture-raised chicken shipped cold across the USA.',
     url: siteUrl,
-    images: [{ url: '/images/hero_dark_steak_bg_1796392054905.webp', width: 1600, height: 900 }],
+    images: [{ url: '/images/cuts/strip-steaks.webp' }],
   },
   twitter: {
     card: 'summary_large_image',
     title: 'TruePastureBeefs | Grass-Fed Beef & Pasture Chicken',
     description: 'Grass-fed American beef, dry-aged steaks, and pasture-raised chicken.',
-    images: ['/images/hero_dark_steak_bg_1796392054905.webp'],
+    images: ['/images/cuts/strip-steaks.webp'],
   },
   robots: { index: true, follow: true },
 };

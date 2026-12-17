@@ -2,7 +2,6 @@
 
 import { useState } from 'react';
 import { useStore } from '../../../context/StoreContext';
-import { formatCurrency } from '../../../lib/format';
 import type { Product } from '../../../types/store';
 
 export function ProductActions({ product }: { product: Product }) {
@@ -28,7 +27,7 @@ export function ProductActions({ product }: { product: Product }) {
         onClick={() => addToCart(product, quantity)}
         className="rounded-full bg-[#D4381E] px-6 py-3 text-sm font-semibold text-white hover:bg-[#B82E17] disabled:cursor-not-allowed disabled:bg-[#A1A1AA]"
       >
-        {available ? `Add to Bag · ${formatCurrency(product.priceCents)}` : 'Out of Stock'}
+        {available ? 'Add to Bag' : 'Out of Stock'}
       </button>
     </div>
   );

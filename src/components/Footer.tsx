@@ -49,7 +49,7 @@ export function Footer() {
       <div className="border-t border-[#262626]">
         <div className="max-w-[1200px] mx-auto px-6 py-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 text-xs text-[#A1A1AA]">
           <p>&copy; {currentYear} TruePastureBeefs LLC. All rights reserved.</p>
-          <p>USDA-Inspected Beef, Steaks &amp; Chicken &middot; Free Shipping Over $175</p>
+          <p>USDA-Inspected Beef, Steaks &amp; Chicken</p>
         </div>
       </div>
     </footer>

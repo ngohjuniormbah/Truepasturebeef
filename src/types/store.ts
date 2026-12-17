@@ -68,6 +68,7 @@ export interface CartItem {
 }
 
 export interface OrderLineItem {
+  pricingMode?: 'quote';
   productId: string;
   name: string;
   weightLabel: string;

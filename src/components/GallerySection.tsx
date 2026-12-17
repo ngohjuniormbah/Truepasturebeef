@@ -5,14 +5,14 @@ import { useCallback, useEffect, useState } from 'react';
 
 const galleryItems = [
   { src: '/images/hero_pasture_cattle_1796357058511.webp', alt: 'Black Angus cattle grazing open prairie', caption: 'Raised on open American pastures', size: 'short' },
-  { src: '/images/hero_dark_steak_bg_1796392054905.webp', alt: 'Grass-fed steaks ready for the grill', caption: 'From ranch to table', size: 'tall' },
-  { src: '/images/cut_ribeye_steak_1796357058047.webp', alt: 'Marbled bone-in ribeye steak', caption: '28-day dry-aged cuts', size: 'short' },
-  { src: '/images/available/butcher-at-work.webp', alt: 'Hands carving steak on a wooden board', caption: 'Carving the steak', size: 'tall' },
-  { src: '/images/cut_whole_chicken_1797333168964.webp', alt: 'Pasture-raised whole chicken', caption: 'Pasture-raised poultry', size: 'short' },
-  { src: '/images/cut_ny_strip_1796357059903.webp', alt: 'New York strip steaks from partner ranches', caption: 'Good food, raised with care', size: 'tall' },
-  { src: '/images/available/steak-on-the-board.webp', alt: 'Bone-in beef steak and fresh herbs beside a carving knife', caption: 'The butcher’s board', size: 'short' },
-  { src: '/images/available/whole-chicken.webp', alt: 'Whole chicken with vegetables and herbs on a dark board', caption: 'Whole chicken, ready for the oven', size: 'tall' },
-  { src: '/images/available/beef-steaks.webp', alt: 'Thick raw beef steaks with rosemary on a platter', caption: 'Steaks with rosemary', size: 'short' },
+  { src: '/images/cuts/strip-steaks.webp', alt: 'Strip steaks', caption: 'Strip steaks', size: 'tall' },
+  { src: '/images/cuts/whole-chicken.webp', alt: 'Whole chicken', caption: 'Whole chicken', size: 'short' },
+  { src: '/images/cuts/boneless-ribeye-steaks.webp', alt: 'Boneless ribeye steaks', caption: 'Boneless ribeye steaks', size: 'tall' },
+  { src: '/images/cuts/chicken-wings.webp', alt: 'Chicken wings', caption: 'Chicken wings', size: 'short' },
+  { src: '/images/cuts/cross-cut-beef-ribs.webp', alt: 'Cross cut beef ribs', caption: 'Cross cut beef ribs', size: 'tall' },
+  { src: '/images/cuts/chicken-breasts.webp', alt: 'Chicken breasts', caption: 'Chicken breasts', size: 'short' },
+  { src: '/images/cuts/bone-in-beef-steaks.webp', alt: 'Bone in beef steaks', caption: 'Bone in beef steaks', size: 'tall' },
+  { src: '/images/cuts/chicken-drumsticks.webp', alt: 'Chicken drumsticks', caption: 'Chicken drumsticks', size: 'short' },
 ] as const;
 
 export function GallerySection() {

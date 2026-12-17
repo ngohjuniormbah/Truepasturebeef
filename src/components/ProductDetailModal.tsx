@@ -3,7 +3,6 @@
 import Image from 'next/image';
 import { useState } from 'react';
 import { useStore } from '../context/StoreContext';
-import { formatCurrency } from '../lib/format';
 import { Product } from '../types/store';
 
 interface ProductDetailModalProps {
@@ -58,7 +57,7 @@ export function ProductDetailModal({ product, onClose }: ProductDetailModalProps
           <div>
             <div className="flex items-center justify-between gap-4 mb-4">
               <span className="text-xs font-medium text-[#52525B]">
-                {product.category} &middot; {product.ranchOrigin}
+                {product.category}
               </span>
               <button
                 type="button"
@@ -76,19 +75,6 @@ export function ProductDetailModal({ product, onClose }: ProductDetailModalProps
               {product.name}
             </h2>
 
-            <div className="flex items-baseline gap-4 mb-5">
-              <span className="text-2xl font-bold text-[#0A0A0A] tabular-nums">
-                {formatCurrency(product.priceCents)}
-              </span>
-              <span className="text-sm text-[#52525B]">
-                {product.weightLabel} &middot;{' '}
-                {product.agingDays > 0
-                  ? `${product.agingDays}-day dry-aged`
-                  : product.category === 'Pasture Chicken'
-                    ? 'Air-chilled fresh'
-                    : 'Freshly packed'}
-              </span>
-            </div>
 
             <p className="text-sm text-[#3F3F46] leading-relaxed mb-5">
               {product.description}
@@ -109,7 +95,7 @@ export function ProductDetailModal({ product, onClose }: ProductDetailModalProps
               <span>
                 Availability:{' '}
                 <strong className={available ? 'text-[#0A0A0A]' : 'text-[#D4381E]'}>
-                  {available ? `In Stock (${product.stock} ready)` : 'Currently Sold Out'}
+                  {available ? 'Available' : 'Currently Sold Out'}
                 </strong>
               </span>
               <span>Ships cold Mon–Wed</span>
@@ -150,7 +136,7 @@ export function ProductDetailModal({ product, onClose }: ProductDetailModalProps
                 }`}
               >
                 {available
-                  ? `Add to Bag — ${formatCurrency(product.priceCents * quantity)}`
+                  ? 'Add to Bag'
                   : 'Sold Out'}
               </button>
             </div>

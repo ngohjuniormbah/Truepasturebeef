@@ -44,7 +44,7 @@ export async function POST(request: Request) {
   if (!parsed.success) return NextResponse.json({ error: 'Check the product details and try again.', issues: parsed.error.issues }, { status: 400 });
 
   try {
-    const row = productToRow(parsed.data);
+    const row = productToRow({ ...parsed.data, id: `catalog-${crypto.randomUUID()}` });
     const { data, error } = await access.supabase.from('products').insert(row).select('*').single();
     if (error) {
       if (error.code === '23505') return NextResponse.json({ error: 'A product already uses that URL slug.' }, { status: 409 });
