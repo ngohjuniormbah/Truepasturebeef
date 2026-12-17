@@ -1,11 +1,11 @@
 {
-  "guide": "https://www.ams.usda.gov/sites/default/files/media/PoultryPictureSeries508.pdf",
+  "guide": "https://national4hpoultry.mgcafe.uky.edu/sites/national4hpoultry.ca.uky.edu/files/poultrypictureseries508complaint.pdf",
   "photos": [
     {
       "name": "Beef steaks",
-      "title": "Raw beef steaks.jpg",
-      "author": "Иван",
-      "license": "by-sa/4.0"
+      "pexels": 11704885,
+      "author": "Tom Tran",
+      "license": "Pexels"
     },
     {
       "name": "T-bone steaks",
@@ -15,15 +15,15 @@
     },
     {
       "name": "Whole chicken",
-      "start": 839602,
-      "length": 42093,
-      "page": 18
+      "pexels": 10842246,
+      "author": "Karyna Panchenko",
+      "license": "Pexels"
     },
     {
       "name": "Chicken breasts",
-      "start": 5670473,
-      "length": 36305,
-      "page": 58
+      "pexels": 6107725,
+      "author": "alleksana",
+      "license": "Pexels"
     },
     {
       "name": "Chicken tenderloins",
@@ -39,9 +39,9 @@
     },
     {
       "name": "Chicken drumsticks",
-      "start": 4454228,
-      "length": 34626,
-      "page": 45
+      "pexels": 7140318,
+      "author": "Pexels",
+      "license": "Pexels"
     },
     {
       "name": "Chicken wings",
@@ -138,6 +138,20 @@
       "title": "Uncooked chicken cartilage.jpg",
       "author": "Fumikas Sagisavas",
       "license": "zero"
+    },
+    {
+      "name": "Butcher at work",
+      "pexels": 7613439,
+      "author": "Los Muertos Crew",
+      "license": "Pexels",
+      "galleryOnly": true
+    },
+    {
+      "name": "Steak on the board",
+      "pexels": 15508161,
+      "author": "Zakhar Vozhdaienko",
+      "license": "Pexels",
+      "galleryOnly": true
     }
   ]
 }
