@@ -163,6 +163,17 @@ export function HomePage() {
         </div>
       </section>
 
+      <section aria-labelledby="shipping-heading" className="border-y border-[#E5E2DB] bg-[#F8F7F3]">
+        <div className="mx-auto grid max-w-[1200px] gap-5 px-6 py-12 md:grid-cols-2 md:items-center md:gap-12 lg:py-16">
+          <h2 id="shipping-heading" className="font-display text-3xl font-bold leading-tight text-[#0A0A0A] sm:text-4xl">
+            We ship almost everywhere in the U.S.
+          </h2>
+          <p className="max-w-xl text-base leading-relaxed text-[#3F3F46]">
+            We deliver across the 48 contiguous states. After you place your order, we’ll send you a quote that includes shipping. Your shipping fee depends on your delivery address and the total weight of the meat you order.
+          </p>
+        </div>
+      </section>
+
       {/* Section 3: Craftsmanship & SEO FAQ */}
       <section className="py-16 lg:py-20 border-t border-[#E5E5E5] bg-white">
         <div className="max-w-[1200px] mx-auto px-6 grid grid-cols-1 lg:grid-cols-12 gap-12 items-stretch">
