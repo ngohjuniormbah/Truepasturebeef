@@ -5,10 +5,10 @@ import catalog from '../../../../../public/images/available/catalog.json';
 export const dynamic = 'force-static';
 export const dynamicParams = false;
 const filename = (name: string) => name.toLowerCase().replaceAll(' ', '-') + '.webp';
-type Photo = { name: string; title?: string; pexels?: number };
+type Photo = { name: string; title?: string; pexels?: number; start?: number; length?: number; crop?: number[] };
 const photos: Photo[] = catalog.photos;
 export function generateStaticParams() {
-  return photos.filter(p => p.pexels || p.title).map(p => ({ file: filename(p.name) }));
+  return photos.filter(p => p.pexels || p.title || p.start).map(p => ({ file: filename(p.name) }));
 }
 
 function sources(photo: Photo): string[] {
@@ -22,8 +22,21 @@ function sources(photo: Photo): string[] {
 
 export async function GET(_request: Request, context: { params: Promise<{ file: string }> }) {
   const { file } = await context.params;
-  const photo = photos.find(p => filename(p.name) === file && (p.pexels || p.title));
+  const photo = photos.find(p => filename(p.name) === file && (p.pexels || p.title || p.start));
   if (!photo) return new Response(null, { status: 404 });
+  if (photo.start && photo.length) {
+    const end = photo.start + photo.length;
+    const response = await fetch(catalog.guide, { headers: { Range: 'bytes=' + photo.start + '-' + (end - 1) }, signal: AbortSignal.timeout(30000) });
+    if (!response.ok) throw new Error('Poultry photo guide returned ' + response.status);
+    const buffer = Buffer.from(await response.arrayBuffer());
+    const img = sharp(response.status === 206 ? buffer : buffer.subarray(photo.start, end));
+    if (photo.crop) {
+      const [left, top, width, height] = photo.crop;
+      img.extract({ left, top, width, height });
+    }
+    const webp = await img.resize({width: 900,height: 800,fit: 'inside',withoutEnlargement: true}).webp({quality: 85}).toBuffer();
+    return new Response(new Uint8Array(webp), {headers: {'Content-Type': 'image/webp', 'Cache-Control': 'public, max-age=86400'}});
+  }
   const urls = sources(photo);
   for (const url of urls) {
     try {
