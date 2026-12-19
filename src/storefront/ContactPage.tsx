@@ -34,6 +34,9 @@ export function ContactPage() {
                   Customer &amp; Wholesale Support
                 </p>
                 <p className="font-medium text-[#0A0A0A]">orders@truepasturebeefs.com</p>
+                <a className="font-medium text-[#0A0A0A] underline underline-offset-2" href="tel:+17347361720">
+                  +1 (734) 736-1720
+                </a>
               </div>
               <div>
                 <p className="text-xs font-semibold uppercase tracking-wider text-[#52525B] mb-1">
