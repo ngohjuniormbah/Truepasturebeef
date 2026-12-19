@@ -20,7 +20,7 @@ export function Navbar() {
 
   return (
     <header className="sticky top-0 z-40 bg-white/95 backdrop-blur-sm border-b border-[#E5E5E5]">
-      <div className="max-w-[1200px] mx-auto px-6 h-16 flex items-center justify-between gap-8">
+      <div className="max-w-[1200px] mx-auto px-3 sm:px-6 min-h-16 flex flex-wrap sm:flex-nowrap items-center justify-between gap-x-3 gap-y-1 py-2">
         {/* Brand mark and wordmark */}
         <Link
           href="/"
@@ -34,14 +34,14 @@ export function Navbar() {
             width={560}
             height={120}
             priority
-            className="h-auto w-[150px] sm:w-[170px] lg:w-[185px]"
+            className="h-auto w-[132px] sm:w-[170px] lg:w-[185px]"
           />
         </Link>
 
         {/* Zone 2: Primary Navigation Links */}
         <nav
           aria-label="Primary navigation"
-          className="hidden md:flex items-center gap-7 text-sm font-medium"
+          className="hidden lg:flex items-center gap-7 text-sm font-medium"
         >
           {NAV_LINKS.map((link) => {
             const active = pathname === link.to;
@@ -61,8 +61,13 @@ export function Navbar() {
           })}
         </nav>
 
-        {/* Zone 3: Single Primary Action */}
-        <div className="flex items-center gap-3 shrink-0">
+        <div className="ml-auto flex items-center gap-2 sm:gap-3">
+          <a
+            href="tel:+17347361720"
+            className="whitespace-nowrap py-2 text-xs sm:text-sm font-semibold text-[#0A0A0A] underline underline-offset-4 hover:text-[#D4381E]"
+          >
+            +1 (734) 736-1720
+          </a>
           <button
             type="button"
             onClick={() => setIsCartOpen(true)}
@@ -80,7 +85,7 @@ export function Navbar() {
             onClick={() => setMobileOpen((prev) => !prev)}
             aria-expanded={mobileOpen}
             aria-label={mobileOpen ? 'Close menu' : 'Open menu'}
-            className="md:hidden px-4 py-2 text-xs font-semibold bg-[#F4F4F5] text-[#0A0A0A] hover:bg-[#E4E4E7] rounded-full whitespace-nowrap shrink-0"
+            className="lg:hidden px-4 py-2 text-xs font-semibold bg-[#F4F4F5] text-[#0A0A0A] hover:bg-[#E4E4E7] rounded-full whitespace-nowrap shrink-0"
           >
             {mobileOpen ? 'Close' : 'Menu'}
           </button>
@@ -91,7 +96,7 @@ export function Navbar() {
       {mobileOpen && (
         <nav
           aria-label="Mobile navigation"
-          className="md:hidden border-t border-[#E5E5E5] bg-white px-6 py-4 flex flex-col gap-3"
+          className="lg:hidden border-t border-[#E5E5E5] bg-white px-6 py-4 flex flex-col gap-3"
         >
           {NAV_LINKS.map((link) => {
             const active = pathname === link.to;

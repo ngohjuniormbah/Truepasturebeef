@@ -42,7 +42,12 @@ export function Footer() {
             </Link>
           </nav>
 
-          <span className="text-sm text-[#A1A1AA]">orders@truepasturebeefs.com</span>
+          <div className="flex flex-col items-start gap-1 text-sm text-[#A1A1AA]">
+            <span>orders@truepasturebeefs.com</span>
+            <a className="underline underline-offset-2 hover:text-white" href="tel:+17347361720">
+              +1 (734) 736-1720
+            </a>
+          </div>
         </div>
       </div>
 
