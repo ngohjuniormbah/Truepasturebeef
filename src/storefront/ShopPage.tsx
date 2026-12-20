@@ -49,6 +49,7 @@ export function ShopPage() {
           brand: { '@type': 'Brand', name: 'TruePastureBeefs' },
           offers: {
             '@type': 'Offer',
+            ...(product.priceCents > 0 && { price: (product.priceCents / 100).toFixed(2), priceCurrency: 'USD' }),
             availability:
               product.inStock && product.stock > 0
                 ? 'https://schema.org/InStock'
@@ -76,7 +77,7 @@ export function ShopPage() {
               Shop Grass-Fed Beef, Steaks &amp; Pasture Chicken
             </h1>
             <p className="text-base text-[#52525B] leading-relaxed">
-              Choose your cuts and add them to your bag. We’ll contact you with pricing after you place your order.
+              Order whole chickens by the bird and all other cuts by the pound. Each quantity adds one bird or one pound. We confirm shipping before payment.
             </p>
           </div>
 
