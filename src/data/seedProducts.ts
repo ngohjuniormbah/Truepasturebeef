@@ -7,7 +7,8 @@ const cuts = [
     "shortDescription": "A whole bird for roasting or breaking down into individual portions.",
     "cookingGuide": "Roast whole with lemon and herbs, then use the bones for stock.",
     "category": "Pasture Chicken",
-    "featured": true
+    "featured": true,
+    "priceCents": 2495
   },
   {
     "slug": "chicken-feet",
@@ -15,7 +16,8 @@ const cuts = [
     "shortDescription": "Skin-on feet for full-bodied broths and stocks.",
     "cookingGuide": "Simmer gently with aromatics, then strain the broth.",
     "category": "Pasture Chicken",
-    "featured": false
+    "featured": false,
+    "priceCents": 495
   },
   {
     "slug": "chicken-leg-quarters",
@@ -23,7 +25,8 @@ const cuts = [
     "shortDescription": "The thigh and drumstick together in one skin-on cut.",
     "cookingGuide": "Roast skin-side up or braise with onions and herbs.",
     "category": "Pasture Chicken",
-    "featured": false
+    "featured": false,
+    "priceCents": 650
   },
   {
     "slug": "chicken-breasts",
@@ -31,7 +34,8 @@ const cuts = [
     "shortDescription": "Boneless, skinless breast fillets with a mild flavor.",
     "cookingGuide": "Slice across the grain for stir-fries or sear whole fillets.",
     "category": "Pasture Chicken",
-    "featured": true
+    "featured": true,
+    "priceCents": 1250
   },
   {
     "slug": "mixed-chicken-cuts",
@@ -39,7 +43,8 @@ const cuts = [
     "shortDescription": "An assortment of chicken pieces for a tray roast or stew.",
     "cookingGuide": "Arrange pieces by size and remove each as it finishes cooking.",
     "category": "Pasture Chicken",
-    "featured": false
+    "featured": false,
+    "priceCents": 695
   },
   {
     "slug": "chicken-drumsticks",
@@ -47,7 +52,8 @@ const cuts = [
     "shortDescription": "Individual bone-in drumsticks with the skin on.",
     "cookingGuide": "Season all sides, then roast on a rack or grill over indirect heat.",
     "category": "Pasture Chicken",
-    "featured": false
+    "featured": false,
+    "priceCents": 599
   },
   {
     "slug": "chicken-wings",
@@ -55,7 +61,8 @@ const cuts = [
     "shortDescription": "Whole wings with skin for roasting or grilling.",
     "cookingGuide": "Separate at the joints if desired, pat dry and season before roasting.",
     "category": "Pasture Chicken",
-    "featured": true
+    "featured": true,
+    "priceCents": 600
   },
   {
     "slug": "chicken-gizzards",
@@ -63,7 +70,8 @@ const cuts = [
     "shortDescription": "Firm, meaty giblets for braises, gravies and frying.",
     "cookingGuide": "Braise until tender before browning in a skillet.",
     "category": "Pasture Chicken",
-    "featured": false
+    "featured": false,
+    "priceCents": 500
   },
   {
     "slug": "bone-in-beef-steaks",
@@ -71,7 +79,8 @@ const cuts = [
     "shortDescription": "Broad steaks cut across the bone, with a visible marrow center.",
     "cookingGuide": "Brown both sides and braise gently with stock and aromatics.",
     "category": "Steaks",
-    "featured": false
+    "featured": false,
+    "priceCents": 999
   },
   {
     "slug": "cross-cut-beef-ribs",
@@ -79,7 +88,8 @@ const cuts = [
     "shortDescription": "Meaty strips of beef rib cut across several bones.",
     "cookingGuide": "Braise with broth until tender and finish under the grill.",
     "category": "Roasts & Brisket",
-    "featured": true
+    "featured": true,
+    "priceCents": 950
   },
   {
     "slug": "beef-chunks",
@@ -87,7 +97,8 @@ const cuts = [
     "shortDescription": "Rustic pieces of beef for slow-cooked dishes.",
     "cookingGuide": "Brown in batches before adding stock and simmering gently.",
     "category": "Roasts & Brisket",
-    "featured": false
+    "featured": false,
+    "priceCents": 899
   },
   {
     "slug": "diced-beef",
@@ -95,7 +106,8 @@ const cuts = [
     "shortDescription": "Small cubes of beef for stews, curries and pot pies.",
     "cookingGuide": "Sear the cubes in batches so they brown evenly.",
     "category": "Roasts & Brisket",
-    "featured": false
+    "featured": false,
+    "priceCents": 899
   },
   {
     "slug": "strip-steaks",
@@ -103,7 +115,8 @@ const cuts = [
     "shortDescription": "Boneless steaks with a narrow fat edge and a fine grain.",
     "cookingGuide": "Sear the fat edge first, then brown each side and rest before slicing.",
     "category": "Steaks",
-    "featured": true
+    "featured": true,
+    "priceCents": 1899
   },
   {
     "slug": "bone-in-ribeye-steaks",
@@ -111,7 +124,8 @@ const cuts = [
     "shortDescription": "Thick, marbled steaks with the rib bone attached.",
     "cookingGuide": "Start over indirect heat and finish with a hot sear.",
     "category": "Steaks",
-    "featured": false
+    "featured": false,
+    "priceCents": 2199
   },
   {
     "slug": "boneless-ribeye-steaks",
@@ -119,7 +133,8 @@ const cuts = [
     "shortDescription": "Richly marbled ribeyes, cut into individual steaks.",
     "cookingGuide": "Pat dry, season and sear in a heavy skillet.",
     "category": "Steaks",
-    "featured": true
+    "featured": true,
+    "priceCents": 2399
   }
 ] as const;
 
@@ -129,9 +144,8 @@ export const SEED_PRODUCTS: Product[] = cuts.map((cut) => ({
   imageUrl: '/images/cuts/' + cut.slug + '.webp',
   description: cut.shortDescription,
   cutType: cut.name,
-  weightLabel: 'Size confirmed with your quote',
-  weightOz: 1, // Legacy database requires a positive number. Quoted sizes are set after checkout.
-  priceCents: 0,
+  weightLabel: cut.slug === 'whole-chicken' ? 'whole bird' : 'lb',
+  weightOz: cut.slug === 'whole-chicken' ? 64 : 16,
   stock: 25, // Maximum request quantity per cut.
   inStock: true,
   ranchOrigin: 'Confirmed with your order',
