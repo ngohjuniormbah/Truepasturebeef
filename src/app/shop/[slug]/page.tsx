@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { formatUnitPrice } from '../../../lib/format';
 import Image from 'next/image';
 import Link from 'next/link';
 import { cache } from 'react';
@@ -56,6 +57,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
     brand: { '@type': 'Brand', name: 'TruePastureBeefs' },
     offers: {
       '@type': 'Offer',
+      ...(product.priceCents > 0 && { price: (product.priceCents / 100).toFixed(2), priceCurrency: 'USD' }),
       url: productUrl,
       availability: product.inStock && product.stock > 0 ? 'https://schema.org/InStock' : 'https://schema.org/OutOfStock',
       itemCondition: 'https://schema.org/NewCondition',
@@ -79,6 +81,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
             <p className="mb-3 text-xs font-semibold uppercase tracking-[0.16em] text-[#8A4B2B]">{product.category}</p>
             <h1 className="font-display text-3xl font-bold leading-tight text-[#0A0A0A] sm:text-4xl">{product.name}</h1>
             <p className="mt-5 leading-relaxed text-[#3F3F46]">{product.description}</p>
+            <p className="mt-3 text-lg font-semibold">{formatUnitPrice(product)}</p>
             <ProductActions product={product} />
             <dl className="mt-9 grid gap-4 border-t border-[#E5E5E5] pt-6 text-sm sm:grid-cols-2">
               <div><dt className="font-semibold text-[#0A0A0A]">Availability</dt><dd className="mt-1 text-[#52525B]">{product.inStock && product.stock > 0 ? 'Available' : 'Currently sold out'}</dd></div>
