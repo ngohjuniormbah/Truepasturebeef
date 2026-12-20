@@ -57,6 +57,19 @@ export async function loadCatalog(supabase: NonNullable<ReturnType<typeof import
     const { error: writeError } = await supabase.from('store_settings').upsert({ key, value: 'true' }, { onConflict: 'key' });
     if (writeError) throw writeError;
   }
+  const priceKey = 'retail_unit_prices_v1';
+  const { data: pricesApplied, error: priceReadError } = await supabase.from('store_settings').select('key').eq('key', priceKey).maybeSingle();
+  if (priceReadError) throw priceReadError;
+  if (!pricesApplied) {
+    for (const product of SEED_PRODUCTS) {
+      const { error } = await supabase.from('products')
+        .update({ price_cents: product.priceCents, weight_label: product.weightLabel, weight_oz: product.weightOz })
+        .eq('id', product.id).eq('price_cents', 0).eq('weight_label', 'Size confirmed with your quote');
+      if (error) throw error;
+    }
+    const { error } = await supabase.from('store_settings').upsert({ key: priceKey, value: 'true' }, { onConflict: 'key' });
+    if (error) throw error;
+  }
   const { data, error } = await supabase.from('products').select('*').like('id', 'catalog-%').order('name');
   if (error) throw error;
   return (data ?? []).map(productFromRow);
