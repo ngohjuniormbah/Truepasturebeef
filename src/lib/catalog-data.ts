@@ -1,4 +1,4 @@
-import { SEED_PRODUCTS } from '../data/seedProducts';
+import { SEED_PRODUCTS, ADDITIONAL_CUT_IDS } from '../data/seedProducts';
 import { Product, ProductInput } from '../types/store';
 
 type ProductRow = Record<string, unknown>;
@@ -68,6 +68,23 @@ export async function loadCatalog(supabase: NonNullable<ReturnType<typeof import
       if (error) throw error;
     }
     const { error } = await supabase.from('store_settings').upsert({ key: priceKey, value: 'true' }, { onConflict: 'key' });
+    if (error) throw error;
+  }
+  const expansionKey = 'butcher_counter_expansion_v1';
+  const { data: expanded, error: expansionReadError } = await supabase.from('store_settings')
+    .select('key').eq('key', expansionKey).maybeSingle();
+  if (expansionReadError) throw expansionReadError;
+  if (!expanded) {
+    const additions = SEED_PRODUCTS.filter((product) => ADDITIONAL_CUT_IDS.has(product.id));
+    const { error: insertError } = await supabase.from('products')
+      .upsert(additions.map(productToRow), { onConflict: 'id', ignoreDuplicates: true });
+    if (insertError) throw insertError;
+    for (const product of SEED_PRODUCTS.filter((item) => item.imageUrl.startsWith('/images/butcher/') && !ADDITIONAL_CUT_IDS.has(item.id))) {
+      const { error } = await supabase.from('products').update({ image_url: product.imageUrl })
+        .eq('id', product.id).eq('image_url', '/images/cuts/' + product.slug + '.webp');
+      if (error) throw error;
+    }
+    const { error } = await supabase.from('store_settings').upsert({ key: expansionKey, value: 'true' }, { onConflict: 'key' });
     if (error) throw error;
   }
   const { data, error } = await supabase.from('products').select('*').like('id', 'catalog-%').order('name');
