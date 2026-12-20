@@ -73,11 +73,12 @@ export async function POST(request: Request) {
         productId: product.id,
         name: product.name,
         weightLabel: product.weightLabel,
-        priceCents: 0,
-        pricingMode: 'quote',
+        priceCents: product.priceCents,
+        ...(product.priceCents === 0 && { pricingMode: 'quote' }),
         quantity,
       };
     });
+    const subtotal = items.reduce((sum, item) => sum + item.priceCents * item.quantity, 0);
     const orderNumber = `TPB-${new Date().getUTCFullYear()}-${randomUUID().slice(0, 8).toUpperCase()}`;
     const { error } = await supabase.from('orders').insert({
       order_number: orderNumber,
@@ -90,9 +91,9 @@ export async function POST(request: Request) {
       zip_code: parsed.data.zipCode,
       delivery_notes: parsed.data.deliveryNotes,
       items,
-      subtotal_cents: 0,
+      subtotal_cents: subtotal,
       shipping_cents: 0,
-      total_cents: 0,
+      total_cents: subtotal,
       status: 'pending',
       payment_method: parsed.data.paymentMethod,
     });
