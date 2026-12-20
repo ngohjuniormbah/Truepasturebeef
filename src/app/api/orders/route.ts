@@ -23,7 +23,7 @@ const orderSchema = z
         })
       )
       .min(1)
-      .max(20),
+      .max(100),
     paymentMethod: z.enum(['CashApp', 'Apple Pay', 'Zelle', 'Chime']),
     website: z.string().max(0).optional(),
   })
