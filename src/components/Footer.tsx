@@ -44,7 +44,7 @@ export function Footer() {
 
           <div className="flex flex-col items-start gap-1 text-sm text-[#A1A1AA]">
             <span>orders@truepasturebeefs.com</span>
-            <a className="underline underline-offset-2 hover:text-white" href="tel:+17347361720">
+            <a className="no-underline hover:text-white" href="tel:+17347361720">
               +1 (734) 736-1720
             </a>
           </div>
@@ -54,6 +54,7 @@ export function Footer() {
       <div className="border-t border-[#262626]">
         <div className="max-w-[1200px] mx-auto px-6 py-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 text-xs text-[#A1A1AA]">
           <p>&copy; {currentYear} TruePastureBeefs LLC. All rights reserved.</p>
+          <a href="/images/butcher/photo-credits.html" className="hover:text-white">Photo credits</a>
           <p>USDA-Inspected Beef, Steaks &amp; Chicken</p>
         </div>
       </div>

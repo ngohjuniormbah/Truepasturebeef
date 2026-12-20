@@ -9,24 +9,17 @@ const galleryPhotos = [
   { src: '/images/hero_pasture_cattle_1796357058511.webp', alt: 'Black Angus cattle grazing open prairie', caption: 'Raised on open American pastures', size: 'short', slug: '', priceLabel: '' },
   { src: '/images/cuts/steak-counter.webp', alt: 'Boneless steaks arranged in two rows', caption: 'Steak counter', size: 'tall', slug: 'strip-steaks', priceLabel: 'Strip steaks' },
   { src: '/images/cuts/whole-chicken.webp', alt: 'Individually wrapped whole chickens', caption: 'Whole chicken', size: 'short', slug: 'whole-chicken', priceLabel: '' },
-  { src: '/images/cuts/bone-in-beef-steaks.webp', alt: 'Cross-cut beef shanks with marrow bones', caption: 'Bone-in beef steaks', size: 'short', slug: 'bone-in-beef-steaks', priceLabel: '' },
   { src: '/images/cuts/ribeye-tray.webp', alt: 'A tray of marbled ribeyes', caption: 'Boneless ribeye steaks', size: 'tall', slug: 'boneless-ribeye-steaks', priceLabel: '' },
-  { src: '/images/cuts/chicken-leg-quarters.webp', alt: 'A butcher tray of skin-on chicken leg quarters', caption: 'Chicken leg quarters', size: 'short', slug: 'chicken-leg-quarters', priceLabel: '' },
   { src: '/images/cuts/bone-in-steak-counter.webp', alt: 'A butcher display of bone-in steaks', caption: 'Steak counter', size: 'tall', slug: 'bone-in-ribeye-steaks', priceLabel: 'Bone-in ribeye' },
-  { src: '/images/cuts/chicken-feet.webp', alt: 'Cleaned chicken feet laid out for sale', caption: 'Chicken feet', size: 'short', slug: 'chicken-feet', priceLabel: '' },
   { src: '/images/cuts/mixed-steak-counter.webp', alt: 'Mixed beef steaks with visible fat caps', caption: 'Mixed steak display', size: 'tall', slug: 'strip-steaks', priceLabel: 'Strip steaks' },
   { src: '/images/cuts/whole-chicken-counter.webp', alt: 'Whole chickens in a butcher display', caption: 'Whole chicken', size: 'short', slug: 'whole-chicken', priceLabel: '' },
   { src: '/images/cuts/boneless-ribeye-steaks.webp', alt: 'Individual boneless ribeyes arranged on a tray', caption: 'Boneless ribeye steaks', size: 'tall', slug: 'boneless-ribeye-steaks', priceLabel: '' },
   { src: '/images/cuts/chicken-feet-counter.webp', alt: 'Cleaned chicken feet in a red bin', caption: 'Chicken feet', size: 'short', slug: 'chicken-feet', priceLabel: '' },
-  { src: '/images/cuts/strip-steaks.webp', alt: 'Strip steaks', caption: 'Strip steaks', size: 'short', slug: 'strip-steaks', priceLabel: '' },
-  { src: '/images/cuts/chicken-wings.webp', alt: 'Chicken wings', caption: 'Chicken wings', size: 'short', slug: 'chicken-wings', priceLabel: '' },
-  { src: '/images/cuts/cross-cut-beef-ribs.webp', alt: 'Cross cut beef ribs', caption: 'Cross cut beef ribs', size: 'short', slug: 'cross-cut-beef-ribs', priceLabel: '' },
-  { src: '/images/cuts/chicken-breasts.webp', alt: 'Chicken breasts', caption: 'Chicken breasts', size: 'short', slug: 'chicken-breasts', priceLabel: '' },
-  { src: '/images/cuts/chicken-drumsticks.webp', alt: 'Chicken drumsticks', caption: 'Chicken drumsticks', size: 'short', slug: 'chicken-drumsticks', priceLabel: '' },
 ];
 export function GallerySection() {
   const { products } = useStore();
-  const galleryItems = galleryPhotos.map((photo) => {
+  const shopPhotos = new Set(products.map((product) => product.imageUrl));
+  const galleryItems = galleryPhotos.filter((photo) => !shopPhotos.has(photo.src)).map((photo) => {
     const product = products.find((item) => item.slug === photo.slug);
     const prefix = photo.priceLabel ? photo.priceLabel + ' ' : '';
     return { ...photo, caption: product ? `${photo.caption} · ${prefix}${formatUnitPrice(product)}` : photo.caption };
@@ -55,8 +48,8 @@ export function GallerySection() {
         <div className="mx-auto max-w-[1200px] px-6">
           <div className="mx-auto mb-10 max-w-2xl text-center">
             <p className="mb-3 text-xs font-semibold uppercase tracking-[0.2em] text-[#8B5E36]">A look at the ranch</p>
-            <h2 id="gallery-heading" className="font-display text-3xl font-bold text-[#0A0A0A] sm:text-4xl">Raised with care. Shared at the table.</h2>
-            <p className="mt-3 text-base text-[#52525B]">A few moments from the pastures, butcher room, and the cuts we send your way.</p>
+            <h2 id="gallery-heading" className="font-display text-3xl font-bold text-[#0A0A0A] sm:text-4xl">From pasture to butcher counter</h2>
+            <p className="mt-3 text-base text-[#52525B]">A closer look at the cuts, from marbled steaks to whole roasting birds.</p>
           </div>
           <div className="columns-1 gap-4 sm:columns-2 lg:columns-3">
             {galleryItems.map((item, index) => (
@@ -80,7 +73,7 @@ export function GallerySection() {
         </div>
       </section>
 
-      {selectedIndex !== null && (
+      {selectedIndex !== null && galleryItems[selectedIndex] && (
         <div
           className="fixed inset-0 z-[80] flex items-center justify-center bg-[#10100F]/95 p-4 sm:p-8"
           role="dialog"

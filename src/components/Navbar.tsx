@@ -20,13 +20,13 @@ export function Navbar() {
 
   return (
     <header className="sticky top-0 z-40 bg-white/95 backdrop-blur-sm border-b border-[#E5E5E5]">
-      <div className="max-w-[1200px] mx-auto px-3 sm:px-6 min-h-16 flex flex-wrap sm:flex-nowrap items-center justify-between gap-x-3 gap-y-1 py-2">
+      <div className="max-w-[1200px] mx-auto px-3 sm:px-6 min-h-16 lg:grid lg:grid-cols-[1fr_auto_1fr] flex flex-wrap sm:flex-nowrap items-center justify-between gap-x-3 gap-y-1 py-2">
         {/* Brand mark and wordmark */}
         <Link
           href="/"
           onClick={() => setMobileOpen(false)}
           aria-label="TruePastureBeefs home"
-          className="inline-flex shrink-0 items-center"
+          className="inline-flex shrink-0 items-center lg:justify-self-start"
         >
           <Image
             src="/truepasturebeefs-logo.svg"
@@ -64,7 +64,7 @@ export function Navbar() {
         <div className="ml-auto flex items-center gap-2 sm:gap-3">
           <a
             href="tel:+17347361720"
-            className="whitespace-nowrap py-2 text-xs sm:text-sm font-semibold text-[#0A0A0A] underline underline-offset-4 hover:text-[#D4381E]"
+            className="whitespace-nowrap py-2 text-xs sm:text-sm font-semibold text-[#0A0A0A] no-underline hover:text-[#D4381E]"
           >
             +1 (734) 736-1720
           </a>
@@ -96,7 +96,7 @@ export function Navbar() {
       {mobileOpen && (
         <nav
           aria-label="Mobile navigation"
-          className="lg:hidden border-t border-[#E5E5E5] bg-white px-6 py-4 flex flex-col gap-3"
+          className="lg:hidden border-t border-[#E5E5E5] bg-white px-6 py-4 flex flex-col gap-3 text-center"
         >
           {NAV_LINKS.map((link) => {
             const active = pathname === link.to;
