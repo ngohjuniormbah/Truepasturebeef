@@ -1,5 +1,6 @@
 "use client";
 
+import { formatCurrency, formatUnitPrice } from '../lib/format';
 import Image from 'next/image';
 import { useEffect, useState, type FormEvent } from 'react';
 import { useStore } from '../context/StoreContext';
@@ -17,6 +18,7 @@ const US_STATES = [
 export function CartDrawer() {
   const {
     cart,
+    subtotalCents,
     isCartOpen,
     setIsCartOpen,
     updateCartQuantity,
@@ -214,7 +216,7 @@ export function CartDrawer() {
                         </p>
                       </div>
                       <p className="text-xs text-[#52525B] mt-0.5 mb-3">
-                        {product.category}
+                        {formatUnitPrice(product)}
                       </p>
                       <div className="flex items-center justify-between">
                         <div className="flex items-center bg-[#F4F4F5] rounded-full">
@@ -426,8 +428,9 @@ export function CartDrawer() {
 
         {cart.length > 0 && checkoutStep !== 'confirmed' && (
           <div className="px-6 py-5 border-t border-[#E5E5E5] bg-white space-y-3">
+            <p className="flex justify-between font-semibold"><span>Meat subtotal</span><span>{formatCurrency(subtotalCents)}</span></p>
             <p className="text-sm leading-relaxed text-[#52525B]">
-              After you place your order, our team will contact you with product prices and delivery costs for your approval.
+              Shipping is quoted separately based on weight and destination. We confirm the delivered total before payment.
             </p>
 
             {checkoutStep === 'bag' ? (

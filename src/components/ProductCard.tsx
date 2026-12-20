@@ -1,5 +1,6 @@
 'use client';
 
+import { formatUnitPrice } from '../lib/format';
 import Image from 'next/image';
 import Link from 'next/link';
 import type { Route } from 'next';
@@ -63,6 +64,7 @@ export function ProductCard({ product, onSelect }: ProductCardProps) {
             </span>
           </div>
 
+          <p className="mb-2 font-semibold text-[#0A0A0A]">{formatUnitPrice(product)}</p>
           <p className="text-xs text-[#52525B] leading-relaxed line-clamp-2">
             {product.shortDescription}
           </p>

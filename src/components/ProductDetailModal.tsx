@@ -1,5 +1,6 @@
 'use client';
 
+import { formatUnitPrice } from '../lib/format';
 import Image from 'next/image';
 import { useState } from 'react';
 import { useStore } from '../context/StoreContext';
@@ -76,6 +77,7 @@ export function ProductDetailModal({ product, onClose }: ProductDetailModalProps
             </h2>
 
 
+            <p className="mb-2 font-semibold text-[#0A0A0A]">{formatUnitPrice(product)}</p>
             <p className="text-sm text-[#3F3F46] leading-relaxed mb-5">
               {product.description}
             </p>

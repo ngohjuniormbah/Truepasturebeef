@@ -1,21 +1,36 @@
 'use client';
 
+import { useStore } from '../context/StoreContext';
+import { formatUnitPrice } from '../lib/format';
 import Image from 'next/image';
 import { useCallback, useEffect, useState } from 'react';
 
-const galleryItems = [
-  { src: '/images/hero_pasture_cattle_1796357058511.webp', alt: 'Black Angus cattle grazing open prairie', caption: 'Raised on open American pastures', size: 'short' },
-  { src: '/images/cuts/strip-steaks.webp', alt: 'Strip steaks', caption: 'Strip steaks', size: 'tall' },
-  { src: '/images/cuts/whole-chicken.webp', alt: 'Whole chicken', caption: 'Whole chicken', size: 'short' },
-  { src: '/images/cuts/boneless-ribeye-steaks.webp', alt: 'Boneless ribeye steaks', caption: 'Boneless ribeye steaks', size: 'tall' },
-  { src: '/images/cuts/chicken-wings.webp', alt: 'Chicken wings', caption: 'Chicken wings', size: 'short' },
-  { src: '/images/cuts/cross-cut-beef-ribs.webp', alt: 'Cross cut beef ribs', caption: 'Cross cut beef ribs', size: 'tall' },
-  { src: '/images/cuts/chicken-breasts.webp', alt: 'Chicken breasts', caption: 'Chicken breasts', size: 'short' },
-  { src: '/images/cuts/bone-in-beef-steaks.webp', alt: 'Bone in beef steaks', caption: 'Bone in beef steaks', size: 'tall' },
-  { src: '/images/cuts/chicken-drumsticks.webp', alt: 'Chicken drumsticks', caption: 'Chicken drumsticks', size: 'short' },
-] as const;
-
+const galleryPhotos = [
+  { src: '/images/hero_pasture_cattle_1796357058511.webp', alt: 'Black Angus cattle grazing open prairie', caption: 'Raised on open American pastures', size: 'short', slug: '', priceLabel: '' },
+  { src: '/images/cuts/steak-counter.webp', alt: 'Boneless steaks arranged in two rows', caption: 'Steak counter', size: 'tall', slug: 'strip-steaks', priceLabel: 'Strip steaks' },
+  { src: '/images/cuts/whole-chicken.webp', alt: 'Individually wrapped whole chickens', caption: 'Whole chicken', size: 'short', slug: 'whole-chicken', priceLabel: '' },
+  { src: '/images/cuts/bone-in-beef-steaks.webp', alt: 'Cross-cut beef shanks with marrow bones', caption: 'Bone-in beef steaks', size: 'short', slug: 'bone-in-beef-steaks', priceLabel: '' },
+  { src: '/images/cuts/ribeye-tray.webp', alt: 'A tray of marbled ribeyes', caption: 'Boneless ribeye steaks', size: 'tall', slug: 'boneless-ribeye-steaks', priceLabel: '' },
+  { src: '/images/cuts/chicken-leg-quarters.webp', alt: 'A butcher tray of skin-on chicken leg quarters', caption: 'Chicken leg quarters', size: 'short', slug: 'chicken-leg-quarters', priceLabel: '' },
+  { src: '/images/cuts/bone-in-steak-counter.webp', alt: 'A butcher display of bone-in steaks', caption: 'Steak counter', size: 'tall', slug: 'bone-in-ribeye-steaks', priceLabel: 'Bone-in ribeye' },
+  { src: '/images/cuts/chicken-feet.webp', alt: 'Cleaned chicken feet laid out for sale', caption: 'Chicken feet', size: 'short', slug: 'chicken-feet', priceLabel: '' },
+  { src: '/images/cuts/mixed-steak-counter.webp', alt: 'Mixed beef steaks with visible fat caps', caption: 'Mixed steak display', size: 'tall', slug: 'strip-steaks', priceLabel: 'Strip steaks' },
+  { src: '/images/cuts/whole-chicken-counter.webp', alt: 'Whole chickens in a butcher display', caption: 'Whole chicken', size: 'short', slug: 'whole-chicken', priceLabel: '' },
+  { src: '/images/cuts/boneless-ribeye-steaks.webp', alt: 'Individual boneless ribeyes arranged on a tray', caption: 'Boneless ribeye steaks', size: 'tall', slug: 'boneless-ribeye-steaks', priceLabel: '' },
+  { src: '/images/cuts/chicken-feet-counter.webp', alt: 'Cleaned chicken feet in a red bin', caption: 'Chicken feet', size: 'short', slug: 'chicken-feet', priceLabel: '' },
+  { src: '/images/cuts/strip-steaks.webp', alt: 'Strip steaks', caption: 'Strip steaks', size: 'short', slug: 'strip-steaks', priceLabel: '' },
+  { src: '/images/cuts/chicken-wings.webp', alt: 'Chicken wings', caption: 'Chicken wings', size: 'short', slug: 'chicken-wings', priceLabel: '' },
+  { src: '/images/cuts/cross-cut-beef-ribs.webp', alt: 'Cross cut beef ribs', caption: 'Cross cut beef ribs', size: 'short', slug: 'cross-cut-beef-ribs', priceLabel: '' },
+  { src: '/images/cuts/chicken-breasts.webp', alt: 'Chicken breasts', caption: 'Chicken breasts', size: 'short', slug: 'chicken-breasts', priceLabel: '' },
+  { src: '/images/cuts/chicken-drumsticks.webp', alt: 'Chicken drumsticks', caption: 'Chicken drumsticks', size: 'short', slug: 'chicken-drumsticks', priceLabel: '' },
+];
 export function GallerySection() {
+  const { products } = useStore();
+  const galleryItems = galleryPhotos.map((photo) => {
+    const product = products.find((item) => item.slug === photo.slug);
+    const prefix = photo.priceLabel ? photo.priceLabel + ' ' : '';
+    return { ...photo, caption: product ? `${photo.caption} · ${prefix}${formatUnitPrice(product)}` : photo.caption };
+  });
   const [selectedIndex, setSelectedIndex] = useState<number | null>(null);
   const close = useCallback(() => setSelectedIndex(null), []);
 
@@ -32,7 +47,7 @@ export function GallerySection() {
       document.removeEventListener('keydown', onKeyDown);
       document.body.style.overflow = '';
     };
-  }, [selectedIndex, close]);
+  }, [selectedIndex, close, galleryItems.length]);
 
   return (
     <>
