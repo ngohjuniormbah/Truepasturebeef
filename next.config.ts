@@ -20,10 +20,8 @@ const nextConfig: NextConfig = {
   reactStrictMode: true,
   typedRoutes: true,
   images: {
-    // Product images are immutable public URLs. Keep optimized variants cached
-    // so repeat storefront visits do not repeatedly fetch originals from Storage.
-    minimumCacheTTL: 60 * 60 * 24 * 30,
-    formats: ['image/avif', 'image/webp'],
+    // Serve the catalog photos directly without runtime image transformations.
+    unoptimized: true,
     remotePatterns: [
       { protocol: 'https', hostname: '**.supabase.co', pathname: '/storage/v1/object/public/product-images/**' },
     ],
